@@ -1,0 +1,55 @@
+services:
+  - type: web
+    name: hulu-mart
+    runtime: docker
+    plan: free
+    healthCheckPath: /up
+    envVars:
+      - key: APP_NAME
+        value: "Hulu Mart"
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        generateValue: true
+      - key: APP_URL
+        sync: false
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "5432"
+      - key: DB_DATABASE
+        value: postgres
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_SSLMODE
+        value: require
+      - key: SESSION_DRIVER
+        value: database
+      - key: CACHE_STORE
+        value: database
+      - key: FILESYSTEM_DISK
+        value: public
+      - key: HULU_CONTACT_PHONE
+        value: "+251 951 379815"
+      - key: HULU_CONTACT_PHONE_SECONDARY
+        value: "+251 911 777499"
+      - key: HULU_LOCATION_NAME
+        value: "Haile Hotels and Resorts"
+      - key: HULU_CONTACT_ADDRESS
+        value: "Haile Hotel, Debre Birhan, ground floor"
+      - key: HULU_MAP_URL
+        value: "https://maps.app.goo.gl/ECSvSoxfKzJ21vG6A?g_st=atm"
+      - key: HULU_CONTACT_EMAIL
+        sync: false
+      - key: HULU_CONTACT_HOURS
+        sync: false
+      - key: HULU_TELEGRAM_URL
+        sync: false

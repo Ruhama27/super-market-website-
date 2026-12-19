@@ -21,7 +21,7 @@
                 width="800"
                 height="600"
                 loading="lazy"
-                class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.06]"
             >
         @else
             <div class="flex h-full w-full flex-col items-center justify-center bg-brand-light p-6 text-center">

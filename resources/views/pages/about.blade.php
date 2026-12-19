@@ -117,12 +117,9 @@
                 </ol>
             </div>
 
-            <div class="grid grid-cols-2 gap-4 lg:col-span-7">
-                <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white">
-                    <img src="{{ asset('images/gallery-produce.jpg') }}" alt="Fresh fruits and vegetables" width="1152" height="864" loading="lazy" class="aspect-[4/3] w-full object-cover">
-                </div>
-                <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white">
-                    <img src="{{ asset('images/gallery-bakery-dairy.jpg') }}" alt="Fresh bread, milk, and eggs" width="1152" height="864" loading="lazy" class="aspect-[4/3] w-full object-cover">
+            <div class="grid grid-cols-1 items-center gap-6 lg:col-span-7">
+                <div class="rounded-3xl border border-brand-border bg-white p-6 shadow-card">
+                    <x-supermarket-3d-illustration />
                 </div>
             </div>
         </div>

@@ -192,7 +192,7 @@
         will-change: transform;
     }
 
-    .cat-stack-entrance {
+    .hm-js .cat-stack-entrance {
         opacity: 0;
         transform: translate3d(0, 22px, 0) rotate(calc(var(--stack-rot, 0deg) * 1.4)) scale(0.92);
         transition:
@@ -201,13 +201,13 @@
         transition-delay: var(--stack-delay, 0ms);
     }
 
-    .is-visible .cat-stack-entrance {
+    .hm-js .is-visible .cat-stack-entrance {
         opacity: 1;
         transform: translate3d(0, 0, 0) rotate(var(--stack-rot, 0deg)) scale(1);
     }
 
     /* Staggered Text Reveal inside Category Intro */
-    .stagger-item {
+    .hm-js .stagger-item {
         opacity: 0;
         transform: translateY(16px);
         transition:
@@ -216,13 +216,13 @@
         transition-delay: var(--stagger-delay, 0ms);
     }
 
-    .is-visible .stagger-item {
+    .hm-js .is-visible .stagger-item {
         opacity: 1;
         transform: translateY(0);
     }
 
     /* Progressive Category Card Reveal */
-    .cat-card-reveal {
+    .hm-js .cat-card-reveal {
         opacity: 0;
         transform: translateY(18px) scale(0.97);
         transition:
@@ -231,7 +231,7 @@
         transition-delay: var(--card-delay, 0ms);
     }
 
-    .cat-card-reveal.is-visible {
+    .hm-js .cat-card-reveal.is-visible {
         opacity: 1;
         transform: translateY(0) scale(1);
     }
@@ -270,6 +270,15 @@
     }
 }
 
+@keyframes leafDrift {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    50% {
+        transform: translate3d(4px, -8px, 0) rotate(6deg);
+    }
+}
+
 .animate-fade-up {
     animation: fadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
@@ -294,13 +303,17 @@
     animation: floatAlt 6.5s ease-in-out infinite;
 }
 
-.reveal {
+.animate-leaf-drift {
+    animation: leafDrift 7s ease-in-out infinite;
+}
+
+.hm-js .reveal {
     opacity: 0;
     transform: translateY(18px);
     transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.reveal.is-visible {
+.hm-js .reveal.is-visible {
     opacity: 1;
     transform: translateY(0);
 }
@@ -327,7 +340,8 @@
 
     .animate-fade-up,
     .animate-float-slow,
-    .animate-float-alt {
+    .animate-float-alt,
+    .animate-leaf-drift {
         animation: none !important;
     }
 

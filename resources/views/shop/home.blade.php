@@ -7,13 +7,26 @@
         $primaryPhone = $phones[0] ?? null;
     @endphp
 
-    {{-- Hero Section: Single Clear Primary CTA --}}
-    <section class="border-b border-brand-border bg-white">
-        <div class="mx-auto grid max-w-7xl items-center gap-8 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-16">
+    {{-- Hero Section: Single Clear Primary CTA + Interactive 3D Stage + Subtle Floating Leaves --}}
+    <section class="relative overflow-hidden border-b border-brand-border bg-white">
+        {{-- Subtle Floating Nature Leaves (decorative, non-blocking, hidden on small mobile) --}}
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 hidden md:block">
+            <svg class="animate-leaf-drift absolute left-[4%] top-12 h-6 w-6 text-brand-green/25" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/>
+            </svg>
+            <svg class="animate-leaf-drift absolute right-[5%] top-10 h-7 w-7 text-brand-green/20" style="animation-delay: 1.4s;" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/>
+            </svg>
+            <svg class="animate-leaf-drift absolute bottom-10 left-[46%] h-5 w-5 text-brand-green/20" style="animation-delay: 2.6s;" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/>
+            </svg>
+        </div>
+
+        <div class="relative mx-auto grid max-w-7xl items-center gap-8 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-16">
             <div class="min-w-0 lg:col-span-6">
-                <span class="animate-fade-up inline-flex items-center gap-2 rounded-full bg-brand-soft px-3.5 py-1.5 text-xs font-semibold text-brand-dark">
+                <span class="animate-fade-up glass-green-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold">
                     <span class="h-2 w-2 shrink-0 animate-pulse rounded-full bg-brand-green" aria-hidden="true"></span>
-                    <span>{{ __('Hulu Mart • Ethiopia') }}</span>
+                    <span>{{ __('Hulu Mart • Ethiopia') }} &bull; {{ __('Fresh Today') }}</span>
                 </span>
 
                 <h1 class="animate-fade-up animate-delay-100 mt-4 break-words text-3xl font-extrabold leading-tight tracking-tight text-brand-black sm:text-4xl lg:text-5xl">
@@ -95,9 +108,17 @@
                             </svg>
                         </span>
                         <div class="leading-tight">
-                            <p class="text-xs font-extrabold text-brand-black">{{ __('Fresh Daily Produce') }}</p>
+                            <p class="text-xs font-extrabold text-brand-black">{{ __('Fresh Today') }}</p>
                             <p class="text-xs font-medium text-brand-muted">{{ __('Quality Products') }}</p>
                         </div>
+                    </div>
+
+                    {{-- Floating 3D Grocery Basket Badge: Top-Right (Desktop) --}}
+                    <div class="layer-z-lg animate-float-alt glass-green-pill absolute -right-3 top-6 hidden items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-bold lg:flex">
+                        <svg class="h-4 w-4 shrink-0 text-brand-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
+                        </svg>
+                        <span>{{ __('All You Need') }}</span>
                     </div>
 
                     {{-- Floating 3D Depth Badge: Bottom-Right (Desktop/Tablet) --}}

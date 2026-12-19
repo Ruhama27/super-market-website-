@@ -9,6 +9,7 @@ function initStorefrontAnimations() {
         return;
     }
     document.body.dataset.hmAnimationsInit = '1';
+    document.documentElement.classList.add('hm-js');
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
