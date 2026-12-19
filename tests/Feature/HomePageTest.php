@@ -20,10 +20,11 @@ class HomePageTest extends TestCase
         $response->assertSee('MART');
         $response->assertSee('All You Need');
         $response->assertSee('Everything You Need,');
-        $response->assertSee('Shop Now');
+        $response->assertSee('Browse Products');
         $response->assertSee('About Us');
-        $response->assertSee('Basket');
         $response->assertSee('Ethiopian Birr (ETB)');
+        $response->assertDontSee('Basket');
+        $response->assertDontSee('>Shop<', false);
     }
 
     public function test_home_page_displays_only_active_categories_and_products_from_database(): void

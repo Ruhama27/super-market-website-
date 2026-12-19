@@ -11,28 +11,27 @@
                     HULU <span class="text-brand-green">MART</span>
                 </p>
                 <p class="mt-2 text-sm leading-relaxed text-gray-400">
-                    All You Need — everyday Ethiopian supermarket essentials, fresh produce, pantry staples, and household goods priced in ETB.
+                    {{ __('All You Need') }} — {{ __('everyday Ethiopian supermarket essentials, fresh produce, pantry staples, and household goods priced in ETB.') }}
                 </p>
             </div>
 
             <div>
-                <h2 class="text-xs font-semibold uppercase tracking-wider text-gray-400">Navigation</h2>
+                <h2 class="text-xs font-semibold uppercase tracking-wider text-gray-400">{{ __('Navigation') }}</h2>
                 <ul class="mt-3 space-y-2 text-sm">
-                    <li><a href="{{ route('home') }}" class="transition hover:text-white">Home</a></li>
-                    <li><a href="{{ route('shop.index') }}" class="transition hover:text-white">Shop</a></li>
-                    <li><a href="{{ route('about') }}" class="transition hover:text-white">About Us</a></li>
-                    <li><a href="{{ route('contact') }}" class="transition hover:text-white">Contact</a></li>
-                    <li><a href="{{ route('basket.index') }}" class="transition hover:text-white">Shopping Basket</a></li>
+                    <li><a href="{{ route('home') }}" class="transition hover:text-white">{{ __('Home') }}</a></li>
+                    <li><a href="{{ route('home') }}#categories" class="transition hover:text-white">{{ __('Categories') }}</a></li>
+                    <li><a href="{{ route('about') }}" class="transition hover:text-white">{{ __('About Us') }}</a></li>
+                    <li><a href="{{ route('contact') }}" class="transition hover:text-white">{{ __('Contact') }}</a></li>
                 </ul>
             </div>
 
             <div>
-                <h2 class="text-xs font-semibold uppercase tracking-wider text-gray-400">Categories</h2>
+                <h2 class="text-xs font-semibold uppercase tracking-wider text-gray-400">{{ __('Categories') }}</h2>
                 <ul class="mt-3 space-y-2 text-sm">
                     @foreach ($footerCategories as $category)
                         <li>
-                            <a href="{{ route('shop.index', ['category' => $category->slug]) }}" class="transition hover:text-white">
-                                {{ $category->name }}
+                            <a href="{{ route('home', ['category' => $category->slug]) }}#featured-products" class="transition hover:text-white">
+                                {{ __($category->name) }}
                             </a>
                         </li>
                     @endforeach
@@ -40,29 +39,29 @@
             </div>
 
             <div>
-                <h2 class="text-xs font-semibold uppercase tracking-wider text-gray-400">Orders &amp; Contact</h2>
+                <h2 class="text-xs font-semibold uppercase tracking-wider text-gray-400">{{ __('Orders & Contact') }}</h2>
                 <ul class="mt-3 space-y-2 text-sm text-gray-400">
-                    <li>Currency: Ethiopian Birr (ETB)</li>
-                    <li>Payment: Cash on Delivery (COD)</li>
-                    @if (! empty($contact['phone']))
-                        <li>Phone: {{ $contact['phone'] }}</li>
-                    @endif
-                    @if (! empty($contact['email']))
-                        <li>Email: {{ $contact['email'] }}</li>
-                    @endif
-                    @if (! empty($contact['address']))
-                        <li>Address: {{ $contact['address'] }}</li>
-                    @endif
-                    @if (empty($contact['phone']) && empty($contact['email']) && empty($contact['address']))
-                        <li><a href="{{ route('contact') }}" class="transition hover:text-white">Send us a message &rarr;</a></li>
-                    @endif
+                    <li>{{ __('Currency: Ethiopian Birr (ETB)') }}</li>
+                    @foreach ($contact['phones'] as $phone)
+                        <li>
+                            <a href="tel:{{ preg_replace('/\s+/', '', $phone) }}" class="transition hover:text-white">
+                                {{ $phone }}
+                            </a>
+                        </li>
+                    @endforeach
+                    <li>{{ __($contact['address']) }}</li>
+                    <li>
+                        <a href="{{ $contact['map_url'] }}" target="_blank" rel="noopener noreferrer" class="transition hover:text-white">
+                            {{ __('Open in Google Maps') }} &rarr;
+                        </a>
+                    </li>
                 </ul>
             </div>
         </div>
 
         <div class="mt-10 flex flex-col gap-2 border-t border-gray-800 pt-6 text-xs text-gray-500 sm:flex-row sm:items-center sm:justify-between">
-            <p>&copy; {{ date('Y') }} Hulu Mart. All rights reserved.</p>
-            <p>All You Need.</p>
+            <p>&copy; {{ date('Y') }} Hulu Mart. {{ __('All rights reserved.') }}</p>
+            <p>{{ __('All You Need') }}.</p>
         </div>
     </div>
 </footer>

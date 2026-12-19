@@ -13,16 +13,16 @@
         </p>
         <div class="mt-8 flex flex-wrap justify-center gap-3">
             <a
-                href="{{ route('shop.index') }}"
+                href="{{ route('home') }}"
                 class="inline-flex items-center rounded-full bg-brand-green px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-dark"
             >
-                Explore Shop
+                {{ __('Back to Home') }}
             </a>
             <a
-                href="{{ route('home') }}"
+                href="{{ route('contact') }}"
                 class="inline-flex items-center rounded-full border border-gray-300 bg-white px-6 py-3 text-sm font-semibold text-brand-black transition hover:border-brand-green hover:text-brand-green"
             >
-                Back to Home
+                {{ __('Contact Us') }}
             </a>
         </div>
     </section>

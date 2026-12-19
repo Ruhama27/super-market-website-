@@ -21,7 +21,7 @@ export default {
                 },
             },
             fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                sans: ['Figtree', 'Noto Sans Ethiopic', ...defaultTheme.fontFamily.sans],
             },
         },
     },

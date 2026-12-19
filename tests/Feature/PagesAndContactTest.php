@@ -19,16 +19,27 @@ class PagesAndContactTest extends TestCase
         $response->assertSee('Vision');
         $response->assertSee('Core Values');
         $response->assertSee('Browse Products');
+        $response->assertSee('Debre Birhan Branch');
+        $response->assertSee('Haile Hotels and Resorts');
+        $response->assertSee('Haile Hotel, Debre Birhan, ground floor');
+        $response->assertSee('ሀይሌ ሆቴል ደብረ ብርሃን ምድር ቤት');
+        $response->assertSee('+251 951 379815');
+        $response->assertSee('+251 911 777499');
+        $response->assertSee('View on Google Maps');
+        $response->assertSee('https://maps.app.goo.gl/ECSvSoxfKzJ21vG6A?g_st=atm');
+        $response->assertSee('maps.google.com/maps?q=');
     }
 
-    public function test_contact_page_loads_without_invented_contact_details(): void
+    public function test_contact_page_loads_with_verified_store_details(): void
     {
         $response = $this->get(route('contact'));
 
         $response->assertStatus(200);
-        $response->assertSee('Contact HULU MART');
+        $response->assertSee('Contact Us');
         $response->assertSee('Send Us a Message');
-        $response->assertSee('HULU_CONTACT_PHONE');
+        $response->assertSee('+251 951 379815');
+        $response->assertSee('+251 911 777499');
+        $response->assertSee('Haile Hotel, Debre Birhan, ground floor');
     }
 
     public function test_contact_form_validates_inputs_and_submits_successfully(): void

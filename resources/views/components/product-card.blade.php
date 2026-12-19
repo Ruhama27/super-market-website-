@@ -32,15 +32,15 @@
         <div class="absolute left-3 top-3">
             @if (! $inStock)
                 <span class="inline-flex items-center rounded-full bg-gray-900/80 px-2.5 py-1 text-[11px] font-semibold text-white">
-                    Out of Stock
+                    {{ __('Out of Stock') }}
                 </span>
             @elseif ($lowStock)
                 <span class="inline-flex items-center rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-semibold text-amber-800">
-                    Low Stock ({{ $product->stock }})
+                    {{ __('Low Stock') }} ({{ $product->stock }})
                 </span>
             @else
                 <span class="inline-flex items-center rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-brand-dark shadow-sm">
-                    In Stock
+                    {{ __('In Stock') }}
                 </span>
             @endif
         </div>
@@ -51,7 +51,7 @@
         <div>
             @if ($product->category)
                 <p class="text-xs font-semibold uppercase tracking-wider text-brand-green">
-                    {{ $product->category->name }}
+                    {{ __($product->category->name) }}
                 </p>
             @endif
 
@@ -74,30 +74,17 @@
                     ETB {{ number_format((float) $product->price, 2) }}
                 </span>
                 @if ($inStock)
-                    <span class="text-xs text-brand-secondary">{{ $product->stock }} available</span>
+                    <span class="text-xs text-brand-secondary">{{ $product->stock }} {{ __('available') }}</span>
                 @endif
             </div>
 
-            <div class="mt-3 grid grid-cols-2 gap-2">
+            <div class="mt-3">
                 <a
                     href="{{ route('products.show', $product) }}"
-                    class="inline-flex items-center justify-center rounded-full border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-brand-black transition hover:border-brand-green hover:text-brand-green focus:outline-none focus:ring-2 focus:ring-brand-green"
+                    class="inline-flex w-full items-center justify-center rounded-full bg-brand-green px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-green"
                 >
-                    View Details
+                    {{ __('View Details') }}
                 </a>
-
-                <form action="{{ route('basket.store') }}" method="POST">
-                    @csrf
-                    <input type="hidden" name="product_id" value="{{ $product->id }}">
-                    <input type="hidden" name="quantity" value="1">
-                    <button
-                        type="submit"
-                        @disabled(! $inStock)
-                        class="inline-flex w-full items-center justify-center rounded-full bg-brand-green px-3 py-2 text-xs font-semibold text-white transition hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-green disabled:cursor-not-allowed disabled:bg-gray-300"
-                    >
-                        Add to Basket
-                    </button>
-                </form>
             </div>
         </div>
     </div>

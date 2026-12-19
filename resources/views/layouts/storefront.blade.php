@@ -20,7 +20,7 @@
 
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700,800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700,800&family=noto-sans-ethiopic:400,500,600,700,800&display=swap" rel="stylesheet" />
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -37,19 +37,16 @@
     <main id="main-content" class="flex-1">
         @if (session('success'))
             <div class="mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
-                <div role="status" class="flex items-center justify-between gap-4 rounded-2xl border border-brand-green/30 bg-white px-5 py-3.5 text-sm font-medium text-brand-dark shadow-sm">
+                <div role="status" class="rounded-2xl border border-brand-green/30 bg-white px-5 py-3.5 text-sm font-medium text-brand-dark shadow-sm">
                     <span>{{ session('success') }}</span>
-                    <a href="{{ route('basket.index') }}" class="shrink-0 font-bold text-brand-green underline hover:text-brand-dark">
-                        View Basket
-                    </a>
                 </div>
             </div>
         @endif
 
-        @if (session('error') || (isset($errors) && ($errors->has('quantity') || $errors->has('product'))))
+        @if (session('error'))
             <div class="mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
                 <div role="alert" class="rounded-2xl border border-red-200 bg-red-50 px-5 py-3.5 text-sm font-medium text-red-800 shadow-sm">
-                    {{ session('error') ?? $errors->first('quantity') ?? $errors->first('product') }}
+                    {{ session('error') }}
                 </div>
             </div>
         @endif

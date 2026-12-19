@@ -10,7 +10,7 @@
             </nav>
 
             <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-brand-black sm:text-4xl">
-                Contact HULU MART
+                {{ __('Contact Us') }}
             </h1>
             <p class="mt-2 max-w-2xl text-base text-brand-secondary">
                 Have a question about an order, product availability, or store details? Send us a message below.
@@ -40,39 +40,54 @@
             {{-- Contact Information --}}
             <div class="space-y-6 lg:col-span-5">
                 <div class="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
-                    <h2 class="text-lg font-extrabold text-brand-black">Store Contact Information</h2>
+                    <h2 class="text-lg font-extrabold text-brand-black">{{ __('Store Contact Information') }}</h2>
                     <p class="mt-1 text-xs text-brand-secondary">
                         Official store contact details are configured in <code class="rounded bg-brand-light px-1.5 py-0.5 text-[11px]">config/hulumart.php</code>.
                     </p>
 
                     <dl class="mt-6 space-y-4 text-sm">
                         <div class="rounded-2xl bg-brand-light p-4">
-                            <dt class="text-xs font-bold uppercase tracking-wider text-brand-dark">Phone</dt>
-                            <dd class="mt-1 text-brand-black">
-                                {{ $contact['phone'] ?? '[Placeholder: Add HULU_CONTACT_PHONE in .env]' }}
+                            <dt class="text-xs font-bold uppercase tracking-wider text-brand-dark">{{ __('Phone') }}</dt>
+                            <dd class="mt-1 space-y-1 font-semibold text-brand-black">
+                                @foreach ($contact['phones'] as $phone)
+                                    <div>
+                                        <a href="tel:{{ preg_replace('/\s+/', '', $phone) }}" class="transition hover:text-brand-green">
+                                            {{ $phone }}
+                                        </a>
+                                    </div>
+                                @endforeach
                             </dd>
                         </div>
 
                         <div class="rounded-2xl bg-brand-light p-4">
-                            <dt class="text-xs font-bold uppercase tracking-wider text-brand-dark">Email</dt>
+                            <dt class="text-xs font-bold uppercase tracking-wider text-brand-dark">{{ __('Address') }}</dt>
                             <dd class="mt-1 text-brand-black">
-                                {{ $contact['email'] ?? '[Placeholder: Add HULU_CONTACT_EMAIL in .env]' }}
+                                <div class="font-semibold">{{ __($contact['location_name']) }}</div>
+                                <div>{{ __($contact['address']) }}</div>
+                                <a
+                                    href="{{ $contact['map_url'] }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-brand-green underline hover:text-brand-dark"
+                                >
+                                    {{ __('Open in Google Maps') }} &rarr;
+                                </a>
                             </dd>
                         </div>
 
-                        <div class="rounded-2xl bg-brand-light p-4">
-                            <dt class="text-xs font-bold uppercase tracking-wider text-brand-dark">Address</dt>
-                            <dd class="mt-1 text-brand-black">
-                                {{ $contact['address'] ?? '[Placeholder: Add HULU_CONTACT_ADDRESS in .env]' }}
-                            </dd>
-                        </div>
+                        @if (! empty($contact['email']))
+                            <div class="rounded-2xl bg-brand-light p-4">
+                                <dt class="text-xs font-bold uppercase tracking-wider text-brand-dark">{{ __('Email') }}</dt>
+                                <dd class="mt-1 text-brand-black">{{ $contact['email'] }}</dd>
+                            </div>
+                        @endif
 
-                        <div class="rounded-2xl bg-brand-light p-4">
-                            <dt class="text-xs font-bold uppercase tracking-wider text-brand-dark">Opening Hours</dt>
-                            <dd class="mt-1 text-brand-black">
-                                {{ $contact['hours'] ?? '[Placeholder: Add HULU_CONTACT_HOURS in .env]' }}
-                            </dd>
-                        </div>
+                        @if (! empty($contact['hours']))
+                            <div class="rounded-2xl bg-brand-light p-4">
+                                <dt class="text-xs font-bold uppercase tracking-wider text-brand-dark">{{ __('Opening Hours') }}</dt>
+                                <dd class="mt-1 text-brand-black">{{ $contact['hours'] }}</dd>
+                            </div>
+                        @endif
                     </dl>
                 </div>
             </div>
@@ -87,14 +102,14 @@
                     @csrf
 
                     <div>
-                        <h2 class="text-lg font-extrabold text-brand-black">Send Us a Message</h2>
+                        <h2 class="text-lg font-extrabold text-brand-black">{{ __('Send Us a Message') }}</h2>
                         <p class="mt-1 text-xs text-brand-secondary">All fields are required.</p>
                     </div>
 
                     <div class="grid gap-5 sm:grid-cols-2">
                         <div>
                             <label for="contact-name" class="block text-sm font-semibold text-brand-black">
-                                Your Name <span class="text-red-600">*</span>
+                                {{ __('Your Name') }} <span class="text-red-600">*</span>
                             </label>
                             <input
                                 id="contact-name"
@@ -109,7 +124,7 @@
 
                         <div>
                             <label for="contact-email" class="block text-sm font-semibold text-brand-black">
-                                Email Address <span class="text-red-600">*</span>
+                                {{ __('Email Address') }} <span class="text-red-600">*</span>
                             </label>
                             <input
                                 id="contact-email"
@@ -125,7 +140,7 @@
 
                     <div>
                         <label for="contact-subject" class="block text-sm font-semibold text-brand-black">
-                            Subject <span class="text-red-600">*</span>
+                            {{ __('Subject') }} <span class="text-red-600">*</span>
                         </label>
                         <input
                             id="contact-subject"
@@ -140,7 +155,7 @@
 
                     <div>
                         <label for="contact-message" class="block text-sm font-semibold text-brand-black">
-                            Message <span class="text-red-600">*</span>
+                            {{ __('Message') }} <span class="text-red-600">*</span>
                         </label>
                         <textarea
                             id="contact-message"
@@ -157,7 +172,7 @@
                             type="submit"
                             class="inline-flex items-center justify-center rounded-full bg-brand-green px-8 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-green focus:ring-offset-2"
                         >
-                            Send Message
+                            {{ __('Send Message') }}
                         </button>
                     </div>
                 </form>
