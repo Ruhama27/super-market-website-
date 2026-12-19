@@ -1,5 +1,5 @@
 <x-storefront-layout>
-    <x-slot:title>Contact Us — Hulu Mart</x-slot:title>
+    <x-slot:title>{{ __('Contact Us') }} — {{ __('Hulu Mart') }}</x-slot:title>
 
     <section class="border-b border-gray-200 bg-white">
         <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
@@ -41,39 +41,44 @@
             <div class="space-y-6 lg:col-span-5">
                 <div class="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
                     <h2 class="text-lg font-extrabold text-brand-black">{{ __('Store Contact Information') }}</h2>
-                    <p class="mt-1 text-xs text-brand-secondary">
-                        Official store contact details are configured in <code class="rounded bg-brand-light px-1.5 py-0.5 text-[11px]">config/hulumart.php</code>.
-                    </p>
 
                     <dl class="mt-6 space-y-4 text-sm">
-                        <div class="rounded-2xl bg-brand-light p-4">
-                            <dt class="text-xs font-bold uppercase tracking-wider text-brand-dark">{{ __('Phone') }}</dt>
-                            <dd class="mt-1 space-y-1 font-semibold text-brand-black">
-                                @foreach ($contact['phones'] as $phone)
-                                    <div>
-                                        <a href="tel:{{ preg_replace('/\s+/', '', $phone) }}" class="transition hover:text-brand-green">
-                                            {{ $phone }}
-                                        </a>
-                                    </div>
-                                @endforeach
-                            </dd>
-                        </div>
+                        @if (! empty($contact['phones']))
+                            <div class="rounded-2xl bg-brand-light p-4">
+                                <dt class="text-xs font-bold uppercase tracking-wider text-brand-dark">{{ __('Phone') }}</dt>
+                                <dd class="mt-1 space-y-1 font-semibold text-brand-black">
+                                    @foreach ($contact['phones'] as $phone)
+                                        <div>
+                                            <a href="tel:{{ preg_replace('/\s+/', '', $phone) }}" class="transition hover:text-brand-green">
+                                                {{ $phone }}
+                                            </a>
+                                        </div>
+                                    @endforeach
+                                </dd>
+                            </div>
+                        @endif
 
-                        <div class="rounded-2xl bg-brand-light p-4">
-                            <dt class="text-xs font-bold uppercase tracking-wider text-brand-dark">{{ __('Address') }}</dt>
-                            <dd class="mt-1 text-brand-black">
-                                <div class="font-semibold">{{ __($contact['location_name']) }}</div>
-                                <div>{{ __($contact['address']) }}</div>
-                                <a
-                                    href="{{ $contact['map_url'] }}"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-brand-green underline hover:text-brand-dark"
-                                >
-                                    {{ __('Open in Google Maps') }} &rarr;
-                                </a>
-                            </dd>
-                        </div>
+                        @if (! empty($contact['address']))
+                            <div class="rounded-2xl bg-brand-light p-4">
+                                <dt class="text-xs font-bold uppercase tracking-wider text-brand-dark">{{ __('Address') }}</dt>
+                                <dd class="mt-1 text-brand-black">
+                                    @if (! empty($contact['location_name']))
+                                        <div class="font-semibold">{{ __($contact['location_name']) }}</div>
+                                    @endif
+                                    <div>{{ __($contact['address']) }}</div>
+                                    @if (! empty($contact['map_url']))
+                                        <a
+                                            href="{{ $contact['map_url'] }}"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-brand-green underline hover:text-brand-dark"
+                                        >
+                                            {{ __('Open in Google Maps') }} &rarr;
+                                        </a>
+                                    @endif
+                                </dd>
+                            </div>
+                        @endif
 
                         @if (! empty($contact['email']))
                             <div class="rounded-2xl bg-brand-light p-4">
@@ -100,6 +105,18 @@
                     class="space-y-5 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8"
                 >
                     @csrf
+
+                    <div class="hidden" aria-hidden="true">
+                        <label for="contact-website">Website</label>
+                        <input
+                            id="contact-website"
+                            type="text"
+                            name="website"
+                            value=""
+                            tabindex="-1"
+                            autocomplete="off"
+                        >
+                    </div>
 
                     <div>
                         <h2 class="text-lg font-extrabold text-brand-black">{{ __('Send Us a Message') }}</h2>

@@ -45,6 +45,32 @@ class ProductDetailsTest extends TestCase
         $response->assertDontSee('Add to Basket');
     }
 
+    public function test_product_detail_page_displays_call_and_telegram_order_buttons(): void
+    {
+        $category = Category::factory()->create();
+        $product = Product::factory()->for($category)->create([
+            'name' => 'Yirgacheffe Coffee 500g',
+            'slug' => 'yirgacheffe-coffee-500g',
+        ]);
+
+        // Hidden when Telegram URL is empty
+        config(['hulumart.contact.telegram_url' => '']);
+        $this->get(route('products.show', $product))
+            ->assertStatus(200)
+            ->assertSee('Call to order')
+            ->assertSee('tel:+251951379815')
+            ->assertDontSee('Order on Telegram');
+
+        // Shown with pre-filled product name when configured
+        config(['hulumart.contact.telegram_url' => 'https://t.me/hulumart_store']);
+        $expectedUrl = 'https://t.me/hulumart_store?text='.rawurlencode('I want to order: Yirgacheffe Coffee 500g');
+
+        $this->get(route('products.show', $product))
+            ->assertStatus(200)
+            ->assertSee('Order on Telegram')
+            ->assertSee($expectedUrl, false);
+    }
+
     public function test_shop_basket_and_checkout_routes_are_removed(): void
     {
         $this->get('/shop')->assertNotFound();

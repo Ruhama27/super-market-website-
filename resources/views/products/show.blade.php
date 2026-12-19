@@ -95,18 +95,40 @@
                     </div>
                 </div>
 
+                @php
+                    $telegramUrl = trim((string) config('hulumart.contact.telegram_url'));
+                    $primaryPhone = config('hulumart.contact.phones.0');
+                    $telegramOrderUrl = $telegramUrl !== ''
+                        ? rtrim($telegramUrl, '/') . (str_contains($telegramUrl, '?') ? '&' : '?') . 'text=' . rawurlencode('I want to order: ' . $product->name)
+                        : null;
+                @endphp
+
                 <div class="mt-8 border-t border-gray-100 pt-6 flex flex-wrap gap-3">
+                    @if ($telegramOrderUrl)
+                        <a
+                            href="{{ $telegramOrderUrl }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center justify-center gap-2 rounded-full bg-brand-green px-7 py-3 text-sm font-semibold text-white transition hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-green focus:ring-offset-2"
+                        >
+                            <span>{{ __('Order on Telegram') }}</span>
+                        </a>
+                    @endif
+
+                    @if ($primaryPhone)
+                        <a
+                            href="tel:{{ preg_replace('/\s+/', '', $primaryPhone) }}"
+                            class="inline-flex items-center justify-center gap-2 rounded-full border border-brand-green bg-white px-7 py-3 text-sm font-semibold text-brand-green transition hover:bg-brand-light focus:outline-none focus:ring-2 focus:ring-brand-green focus:ring-offset-2"
+                        >
+                            <span>{{ __('Call to order') }}</span>
+                        </a>
+                    @endif
+
                     <a
                         href="{{ route('home') }}#featured-products"
-                        class="inline-flex items-center justify-center rounded-full bg-brand-green px-7 py-3 text-sm font-semibold text-white transition hover:bg-brand-dark"
+                        class="inline-flex items-center justify-center rounded-full border border-gray-300 bg-white px-6 py-3 text-sm font-semibold text-brand-black transition hover:border-brand-green hover:text-brand-green"
                     >
                         {{ __('Browse All Products') }}
-                    </a>
-                    <a
-                        href="{{ route('contact') }}"
-                        class="inline-flex items-center justify-center rounded-full border border-gray-300 bg-white px-7 py-3 text-sm font-semibold text-brand-black transition hover:border-brand-green hover:text-brand-green"
-                    >
-                        {{ __('Contact Us') }}
                     </a>
                 </div>
             </div>

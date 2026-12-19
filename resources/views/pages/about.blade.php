@@ -1,13 +1,13 @@
 <x-storefront-layout>
-    <x-slot:title>About Us — Hulu Mart</x-slot:title>
+    <x-slot:title>{{ __('About Us') }} — {{ __('Hulu Mart') }}</x-slot:title>
 
     {{-- Header --}}
     <section class="border-b border-gray-200 bg-white">
         <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
             <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-medium text-brand-secondary">
-                <a href="{{ route('home') }}" class="transition hover:text-brand-green">Home</a>
+                <a href="{{ route('home') }}" class="transition hover:text-brand-green">{{ __('Home') }}</a>
                 <span aria-hidden="true">/</span>
-                <span class="font-semibold text-brand-black">About Us</span>
+                <span class="font-semibold text-brand-black">{{ __('About Us') }}</span>
             </nav>
 
             <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-brand-black sm:text-4xl">
@@ -27,6 +27,8 @@
                     <img
                         src="{{ asset('images/about-supermarket.jpg') }}"
                         alt="Hulu Mart supermarket produce aisle"
+                        width="1200"
+                        height="675"
                         class="aspect-[4/3] w-full object-cover"
                     >
                 </div>
@@ -38,10 +40,10 @@
                     {{ __('Designed Around Everyday Households') }}
                 </h2>
                 <p class="mt-4 text-sm leading-relaxed text-brand-secondary sm:text-base">
-                    Hulu Mart brings together essential grocery categories — from fresh fruits and vegetables, dairy, and daily bakery to Ethiopian pantry staples, drinks, and household products — in one clean, easy-to-use online storefront.
+                    {{ __('Hulu Mart brings together essential grocery categories — from fresh fruits and vegetables, dairy, and daily bakery to Ethiopian pantry staples, drinks, and household products — in one clean, easy-to-browse online catalogue.') }}
                 </p>
                 <p class="mt-3 text-sm leading-relaxed text-brand-secondary sm:text-base">
-                    Every item is priced transparently in Ethiopian Birr (ETB) with real-time stock visibility and straightforward Cash on Delivery guest checkout, so you can shop without creating an account.
+                    {{ __('Every item is priced transparently in Ethiopian Birr (ETB) with clear stock availability, and you can order directly by Telegram or phone without creating an account.') }}
                 </p>
 
                 <div class="mt-6 flex flex-wrap gap-3">
@@ -68,9 +70,9 @@
             <div class="grid gap-6 md:grid-cols-3">
                 <div class="rounded-3xl border border-gray-200 bg-brand-light p-8">
                     <p class="text-xs font-bold uppercase tracking-wider text-brand-green">{{ __('Mission') }}</p>
-                    <h3 class="mt-2 text-lg font-extrabold text-brand-black">{{ __('Simple Daily Shopping') }}</h3>
+                    <h3 class="mt-2 text-lg font-extrabold text-brand-black">{{ __('Simple Daily Browsing') }}</h3>
                     <p class="mt-2 text-sm leading-relaxed text-brand-secondary">
-                        To provide quality groceries and household essentials with clear ETB pricing and a stress-free online ordering experience.
+                        {{ __('To provide quality groceries and household essentials with clear ETB pricing and a stress-free ordering experience by Telegram or phone.') }}
                     </p>
                 </div>
 
@@ -93,40 +95,40 @@
         </div>
     </section>
 
-    {{-- Shopping Experience --}}
+    {{-- Ordering Experience --}}
     <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div class="grid items-center gap-8 lg:grid-cols-12">
             <div class="lg:col-span-5">
-                <p class="text-xs font-semibold uppercase tracking-wider text-brand-green">Shopping Experience</p>
+                <p class="text-xs font-semibold uppercase tracking-wider text-brand-green">{{ __('Ordering Experience') }}</p>
                 <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-brand-black sm:text-3xl">
-                    From Shelf to Doorstep in Four Simple Steps
+                    {{ __('From Shelf to Doorstep in Four Simple Steps') }}
                 </h2>
                 <ol class="mt-6 space-y-4 text-sm text-brand-black">
                     <li class="flex items-start gap-3">
                         <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-green text-xs font-bold text-white">1</span>
-                        <span>Explore our seven organized supermarket categories or search by product name.</span>
+                        <span>{{ __('Explore our seven organized supermarket categories or search by product name.') }}</span>
                     </li>
                     <li class="flex items-start gap-3">
                         <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-green text-xs font-bold text-white">2</span>
-                        <span>Add groceries to your basket and adjust quantities anytime.</span>
+                        <span>{{ __('Check product details, availability, and transparent ETB prices.') }}</span>
                     </li>
                     <li class="flex items-start gap-3">
                         <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-green text-xs font-bold text-white">3</span>
-                        <span>Enter your name, Ethiopian phone number, and delivery address at guest checkout.</span>
+                        <span>{{ __('Reach out via Telegram or phone with the items you would like to order.') }}</span>
                     </li>
                     <li class="flex items-start gap-3">
                         <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-green text-xs font-bold text-white">4</span>
-                        <span>Receive your order reference and pay with Cash on Delivery.</span>
+                        <span>{{ __('Confirm your delivery or pickup details directly with our Debre Birhan store team.') }}</span>
                     </li>
                 </ol>
             </div>
 
             <div class="grid grid-cols-2 gap-4 lg:col-span-7">
                 <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white">
-                    <img src="{{ asset('images/gallery-produce.jpg') }}" alt="Fresh fruits and vegetables" loading="lazy" class="aspect-[4/3] w-full object-cover">
+                    <img src="{{ asset('images/gallery-produce.jpg') }}" alt="Fresh fruits and vegetables" width="1152" height="864" loading="lazy" class="aspect-[4/3] w-full object-cover">
                 </div>
                 <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white">
-                    <img src="{{ asset('images/gallery-bakery-dairy.jpg') }}" alt="Fresh bread, milk, and eggs" loading="lazy" class="aspect-[4/3] w-full object-cover">
+                    <img src="{{ asset('images/gallery-bakery-dairy.jpg') }}" alt="Fresh bread, milk, and eggs" width="1152" height="864" loading="lazy" class="aspect-[4/3] w-full object-cover">
                 </div>
             </div>
         </div>

@@ -1,6 +1,6 @@
 @php
-    $pageTitle = $title ?? 'Hulu Mart — All You Need';
-    $pageDescription = $description ?? 'Hulu Mart — All You Need. Browse fresh Ethiopian groceries, dairy, bakery, pantry staples, drinks, and household products in ETB with Cash on Delivery.';
+    $pageTitle = $title ?? 'Hulu Mart — ' . __('All You Need');
+    $pageDescription = $description ?? __('Hulu Mart — All You Need. Browse fresh Ethiopian groceries, dairy, bakery, pantry staples, drinks, and household products in ETB and order by Telegram or phone.');
 @endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
@@ -15,7 +15,8 @@
     <meta property="og:description" content="{{ $pageDescription }}">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:site_name" content="Hulu Mart">
+    <meta property="og:locale" content="{{ app()->getLocale() === 'am' ? 'am_ET' : 'en_US' }}">
+    <meta property="og:site_name" content="{{ __('Hulu Mart') }}">
     <meta name="theme-color" content="#1f6b3a">
 
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">

@@ -2,9 +2,11 @@
 
 namespace Tests\Feature;
 
+use App\Http\Controllers\ShopController;
 use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Cache;
 use Tests\TestCase;
 
 class HomePageTest extends TestCase
@@ -24,7 +26,52 @@ class HomePageTest extends TestCase
         $response->assertSee('About Us');
         $response->assertSee('Ethiopian Birr (ETB)');
         $response->assertDontSee('Basket');
+        $response->assertDontSee('Cash on Delivery');
+        $response->assertDontSee('Guest Checkout');
         $response->assertDontSee('>Shop<', false);
+        $response->assertSee('Call to order');
+        $response->assertSee('tel:+251951379815');
+    }
+
+    public function test_home_page_shows_telegram_button_only_when_configured(): void
+    {
+        config(['hulumart.contact.telegram_url' => null]);
+
+        $this->get(route('home'))
+            ->assertStatus(200)
+            ->assertDontSee('Order on Telegram');
+
+        config(['hulumart.contact.telegram_url' => 'https://t.me/hulumart_store']);
+
+        $this->get(route('home'))
+            ->assertStatus(200)
+            ->assertSee('Order on Telegram')
+            ->assertSee('https://t.me/hulumart_store');
+    }
+
+    public function test_home_page_caches_categories_and_products_and_sets_image_performance_attributes(): void
+    {
+        $category = Category::factory()->create(['is_active' => true]);
+        Product::factory()->for($category)->create(['is_active' => true]);
+
+        ShopController::clearHomeCache();
+        $this->assertFalse(Cache::has(ShopController::CACHE_KEY_CATEGORIES));
+        $this->assertFalse(Cache::has(ShopController::CACHE_KEY_FEATURED_PRODUCTS));
+
+        $response = $this->get(route('home'));
+
+        $response->assertStatus(200);
+        $response->assertSee('fetchpriority="high"', false);
+        $response->assertSee('loading="lazy"', false);
+        $response->assertSee('width="1344"', false);
+        $response->assertSee('height="756"', false);
+
+        $this->assertTrue(Cache::has(ShopController::CACHE_KEY_CATEGORIES));
+        $this->assertTrue(Cache::has(ShopController::CACHE_KEY_FEATURED_PRODUCTS));
+        $this->assertTrue(Cache::has(ShopController::CACHE_KEY_FRESH_ARRIVALS));
+
+        ShopController::clearHomeCache();
+        $this->assertFalse(Cache::has(ShopController::CACHE_KEY_CATEGORIES));
     }
 
     public function test_home_page_displays_only_active_categories_and_products_from_database(): void

@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ContactMessageRequest;
+use App\Services\ContactMessageService;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 
 class PageController extends Controller
@@ -30,15 +30,9 @@ class PageController extends Controller
     /**
      * Handle a validated Contact Us form submission.
      */
-    public function submitContact(ContactMessageRequest $request): RedirectResponse
+    public function submitContact(ContactMessageRequest $request, ContactMessageService $contactMessages): RedirectResponse
     {
-        $validated = $request->validated();
-
-        Log::info('Hulu Mart contact inquiry received.', [
-            'name' => $validated['name'],
-            'email' => $validated['email'],
-            'subject' => $validated['subject'],
-        ]);
+        $contactMessages->store($request->validated(), $request->ip());
 
         return redirect()
             ->route('contact')

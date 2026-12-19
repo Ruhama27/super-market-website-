@@ -11,4 +11,6 @@ Route::get('/products/{product:slug}', [ShopController::class, 'show'])->name('p
 
 Route::get('/about', [PageController::class, 'about'])->name('about');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
-Route::post('/contact', [PageController::class, 'submitContact'])->name('contact.submit');
+Route::post('/contact', [PageController::class, 'submitContact'])
+    ->middleware('throttle:5,1')
+    ->name('contact.submit');

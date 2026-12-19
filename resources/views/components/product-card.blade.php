@@ -12,6 +12,8 @@
             <img
                 src="{{ Storage::url($product->image_path) }}"
                 alt="{{ $product->name }}"
+                width="800"
+                height="600"
                 loading="lazy"
                 class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
             >

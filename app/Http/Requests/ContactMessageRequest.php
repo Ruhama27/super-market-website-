@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class ContactMessageRequest extends FormRequest
@@ -17,7 +18,7 @@ class ContactMessageRequest extends FormRequest
     /**
      * Get the validation rules that apply to the request.
      *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array
     {
@@ -26,6 +27,8 @@ class ContactMessageRequest extends FormRequest
             'email' => ['required', 'email', 'max:150'],
             'subject' => ['required', 'string', 'min:3', 'max:150'],
             'message' => ['required', 'string', 'min:10', 'max:2000'],
+            // Simple honeypot field: bots filling this hidden input are rejected.
+            'website' => ['nullable', 'max:0'],
         ];
     }
 }

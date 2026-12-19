@@ -54,6 +54,9 @@
                     <img
                         src="{{ asset('images/hero-groceries.jpg') }}"
                         alt="Fresh fruits, vegetables, artisan bread, milk, and roasted coffee beans at Hulu Mart"
+                        width="1344"
+                        height="756"
+                        fetchpriority="high"
                         class="aspect-[16/10] w-full object-cover"
                     >
                 </div>
@@ -67,7 +70,7 @@
             <div>
                 <p class="text-xs font-semibold uppercase tracking-wider text-brand-green">{{ __('Browse Aisles') }}</p>
                 <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-brand-black sm:text-3xl">
-                    {{ __('Shop by Category') }}
+                    {{ __('Browse by Category') }}
                 </h2>
             </div>
             <a href="#featured-products" class="text-sm font-semibold text-brand-green transition hover:text-brand-dark">
@@ -134,6 +137,8 @@
                     <img
                         src="{{ asset('images/about-supermarket.jpg') }}"
                         alt="Clean and organized fresh produce aisle at Hulu Mart"
+                        width="1200"
+                        height="675"
                         loading="lazy"
                         class="aspect-[4/3] w-full object-cover"
                     >
@@ -146,7 +151,7 @@
                     {{ __('Everyday Ethiopian Grocery Shopping, Made Simple') }}
                 </h2>
                 <p class="mt-3 text-sm leading-relaxed text-brand-secondary sm:text-base">
-                    {{ __('Hulu Mart is built around a straightforward promise: All You Need in one well-organized supermarket. Browse fresh produce, pantry staples, dairy, bakery, drinks, and household items with transparent ETB pricing and guest checkout.') }}
+                    {{ __('Hulu Mart is built around a straightforward promise: All You Need in one well-organized supermarket. Browse our catalogue of fresh produce, pantry staples, dairy, bakery, drinks, and household items priced in ETB, then order easily by Telegram or phone.') }}
                 </p>
 
                 <div class="mt-6 grid gap-4 sm:grid-cols-3">
@@ -159,7 +164,7 @@
                     <div class="rounded-2xl bg-brand-light p-4">
                         <h3 class="text-xs font-bold uppercase tracking-wider text-brand-dark">{{ __('Vision') }}</h3>
                         <p class="mt-1 text-xs leading-relaxed text-brand-secondary">
-                            {{ __('A trusted Ethiopian supermarket experience combining fresh goods with effortless online ordering.') }}
+                            {{ __('A trusted Ethiopian supermarket experience combining fresh goods with simple Telegram and phone ordering.') }}
                         </p>
                     </div>
                     <div class="rounded-2xl bg-brand-light p-4">
@@ -195,10 +200,10 @@
             <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
                 @foreach ([
                     ['title' => 'Quality Products', 'desc' => 'Carefully selected produce, dairy, bakery, and pantry essentials.'],
-                    ['title' => 'Convenient Shopping', 'desc' => 'Organized aisles and fast search to find items in seconds.'],
+                    ['title' => 'Convenient Browsing', 'desc' => 'Organized aisles and fast search to find items in seconds.'],
                     ['title' => 'Competitive Prices', 'desc' => 'Clear pricing in Ethiopian Birr (ETB) across every product.'],
-                    ['title' => 'Customer Satisfaction', 'desc' => 'Honest stock availability and reliable Cash on Delivery orders.'],
-                    ['title' => 'Easy Online Ordering', 'desc' => 'Guest checkout with no account or registration required.'],
+                    ['title' => 'Customer Satisfaction', 'desc' => 'Honest stock availability and attentive service on every Telegram or phone order.'],
+                    ['title' => 'Easy Telegram & Phone Ordering', 'desc' => 'Browse the catalogue and order directly by Telegram or phone — no account required.'],
                 ] as $index => $benefit)
                     <div class="rounded-2xl border border-gray-200 bg-brand-light p-5 transition hover:border-brand-green/50">
                         <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-green text-xs font-bold text-white">
@@ -252,22 +257,26 @@
 
             <div class="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
                 <div class="overflow-hidden rounded-2xl border border-gray-200 bg-brand-light">
-                    <img src="{{ asset('images/gallery-produce.jpg') }}" alt="Fresh avocados, tomatoes, red onions, and greens" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-300 hover:scale-105">
+                    <img src="{{ asset('images/gallery-produce.jpg') }}" alt="Fresh avocados, tomatoes, red onions, and greens" width="1152" height="864" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-300 hover:scale-105">
                 </div>
                 <div class="overflow-hidden rounded-2xl border border-gray-200 bg-brand-light">
-                    <img src="{{ asset('images/gallery-pantry.jpg') }}" alt="Ethiopian coffee beans, grains, spices, and cooking oil" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-300 hover:scale-105">
+                    <img src="{{ asset('images/gallery-pantry.jpg') }}" alt="Ethiopian coffee beans, grains, spices, and cooking oil" width="1152" height="864" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-300 hover:scale-105">
                 </div>
                 <div class="overflow-hidden rounded-2xl border border-gray-200 bg-brand-light">
-                    <img src="{{ asset('images/gallery-bakery-dairy.jpg') }}" alt="Freshly baked bread, milk bottle, and farm eggs" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-300 hover:scale-105">
+                    <img src="{{ asset('images/gallery-bakery-dairy.jpg') }}" alt="Freshly baked bread, milk bottle, and farm eggs" width="1152" height="864" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-300 hover:scale-105">
                 </div>
                 <div class="overflow-hidden rounded-2xl border border-gray-200 bg-brand-light">
-                    <img src="{{ asset('images/about-supermarket.jpg') }}" alt="Clean supermarket produce display" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-300 hover:scale-105">
+                    <img src="{{ asset('images/about-supermarket.jpg') }}" alt="Clean supermarket produce display" width="1200" height="675" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-300 hover:scale-105">
                 </div>
             </div>
         </div>
     </section>
 
-    {{-- Promotional CTA --}}
+    {{-- Promotional CTA / Order Section --}}
+    @php
+        $telegramUrl = trim((string) config('hulumart.contact.telegram_url'));
+        $primaryPhone = config('hulumart.contact.phones.0');
+    @endphp
     <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div class="flex flex-col items-start justify-between gap-6 rounded-3xl bg-brand-dark px-6 py-10 text-white shadow-sm sm:px-10 lg:flex-row lg:items-center">
             <div class="max-w-2xl">
@@ -278,21 +287,33 @@
                     {{ __('Ready to Stock Your Kitchen?') }}
                 </h2>
                 <p class="mt-2 text-sm leading-relaxed text-gray-200">
-                    {{ __('Explore our full supermarket catalogue, add items to your basket, and place your order with Cash on Delivery.') }}
+                    {{ __('Explore our full supermarket catalogue, pick the items you need, and place your order directly by Telegram or phone.') }}
                 </p>
             </div>
             <div class="flex flex-wrap gap-3">
+                @if ($telegramUrl !== '')
+                    <a
+                        href="{{ $telegramUrl }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex shrink-0 items-center rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-dark transition hover:bg-brand-light"
+                    >
+                        {{ __('Order on Telegram') }}
+                    </a>
+                @endif
+                @if ($primaryPhone)
+                    <a
+                        href="tel:{{ preg_replace('/\s+/', '', $primaryPhone) }}"
+                        class="inline-flex shrink-0 items-center rounded-full border border-white/40 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+                    >
+                        {{ __('Call to order') }}
+                    </a>
+                @endif
                 <a
                     href="#featured-products"
-                    class="inline-flex shrink-0 items-center rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-dark transition hover:bg-brand-light"
-                >
-                    {{ __('Browse All Products') }}
-                </a>
-                <a
-                    href="{{ route('contact') }}"
                     class="inline-flex shrink-0 items-center rounded-full border border-white/40 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
                 >
-                    {{ __('Contact Us') }}
+                    {{ __('Browse All Products') }}
                 </a>
             </div>
         </div>

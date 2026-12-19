@@ -42,19 +42,33 @@
                 <h2 class="text-xs font-semibold uppercase tracking-wider text-gray-400">{{ __('Orders & Contact') }}</h2>
                 <ul class="mt-3 space-y-2 text-sm text-gray-400">
                     <li>{{ __('Currency: Ethiopian Birr (ETB)') }}</li>
-                    @foreach ($contact['phones'] as $phone)
+                    @foreach ($contact['phones'] ?? [] as $phone)
                         <li>
                             <a href="tel:{{ preg_replace('/\s+/', '', $phone) }}" class="transition hover:text-white">
                                 {{ $phone }}
                             </a>
                         </li>
                     @endforeach
-                    <li>{{ __($contact['address']) }}</li>
-                    <li>
-                        <a href="{{ $contact['map_url'] }}" target="_blank" rel="noopener noreferrer" class="transition hover:text-white">
-                            {{ __('Open in Google Maps') }} &rarr;
-                        </a>
-                    </li>
+                    @if (! empty($contact['email']))
+                        <li>
+                            <a href="mailto:{{ $contact['email'] }}" class="transition hover:text-white">
+                                {{ $contact['email'] }}
+                            </a>
+                        </li>
+                    @endif
+                    @if (! empty($contact['hours']))
+                        <li>{{ __('Opening Hours') }}: {{ $contact['hours'] }}</li>
+                    @endif
+                    @if (! empty($contact['address']))
+                        <li>{{ __($contact['address']) }}</li>
+                    @endif
+                    @if (! empty($contact['map_url']))
+                        <li>
+                            <a href="{{ $contact['map_url'] }}" target="_blank" rel="noopener noreferrer" class="transition hover:text-white">
+                                {{ __('Open in Google Maps') }} &rarr;
+                            </a>
+                        </li>
+                    @endif
                 </ul>
             </div>
         </div>
