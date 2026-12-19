@@ -1,11 +1,12 @@
-@props(['category'])
+@props(['category', 'delay' => 0])
 
 <a
     href="{{ route('home', ['category' => $category->slug]) }}#featured-products"
-    class="group flex flex-col justify-between rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-brand-green hover:shadow-md active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-brand-green"
+    style="--card-delay: {{ (int) $delay }}ms;"
+    class="cat-card-reveal group flex min-h-[124px] cursor-pointer flex-col justify-between rounded-2xl border border-brand-border bg-white p-4 shadow-card transition duration-200 hover:-translate-y-1 hover:border-brand-green hover:shadow-card-hover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2 sm:p-5"
 >
-    <div class="flex items-center justify-between">
-        <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-light text-brand-green transition duration-300 group-hover:scale-110 group-hover:bg-brand-green group-hover:text-white">
+    <div class="flex items-start justify-between gap-2">
+        <span class="icon-tile-3d flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-brand-green group-hover:text-white">
             @switch($category->slug)
                 @case('fruits-vegetables')
                     <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
@@ -45,18 +46,18 @@
         </span>
 
         @if (isset($category->products_count))
-            <span class="rounded-full bg-brand-light px-2.5 py-0.5 text-xs font-semibold text-brand-dark">
-                {{ $category->products_count }} {{ Str::plural('item', $category->products_count) }}
+            <span class="shrink-0 whitespace-nowrap rounded-full bg-brand-light px-2.5 py-1 text-xs font-semibold tabular-nums text-brand-dark">
+                {{ $category->products_count }}
             </span>
         @endif
     </div>
 
-    <div class="mt-4">
-        <h3 class="text-sm font-bold text-brand-black transition group-hover:text-brand-green">
+    <div class="mt-4 min-w-0">
+        <h3 class="break-words text-sm font-bold leading-snug text-brand-black transition group-hover:text-brand-green sm:text-base">
             {{ __($category->name) }}
         </h3>
         @if ($category->description)
-            <p class="mt-1 line-clamp-2 text-xs leading-relaxed text-brand-secondary">
+            <p class="mt-1 line-clamp-2 text-xs leading-relaxed text-brand-muted">
                 {{ $category->description }}
             </p>
         @endif

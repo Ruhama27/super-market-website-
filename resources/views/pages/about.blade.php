@@ -2,26 +2,26 @@
     <x-slot:title>{{ __('About Us') }} — {{ __('Hulu Mart') }}</x-slot:title>
 
     {{-- Header --}}
-    <section class="border-b border-gray-200 bg-white">
-        <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-            <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-medium text-brand-secondary">
-                <a href="{{ route('home') }}" class="transition hover:text-brand-green">{{ __('Home') }}</a>
+    <section class="border-b border-brand-border bg-white">
+        <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-medium text-brand-muted">
+                <a href="{{ route('home') }}" class="inline-flex min-h-[32px] cursor-pointer items-center transition hover:text-brand-green">{{ __('Home') }}</a>
                 <span aria-hidden="true">/</span>
                 <span class="font-semibold text-brand-black">{{ __('About Us') }}</span>
             </nav>
 
-            <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-brand-black sm:text-4xl">
+            <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-brand-black sm:text-4xl">
                 {{ __('About HULU MART') }}
             </h1>
-            <p class="mt-2 max-w-2xl text-base text-brand-secondary">
-                All You Need — a modern Ethiopian supermarket built for clear, convenient everyday grocery shopping.
+            <p class="mt-2 max-w-prose text-sm leading-relaxed text-brand-muted sm:text-base">
+                {{ __('All You Need') }} &mdash; {{ __('A trusted Ethiopian supermarket experience combining fresh goods with simple Telegram and phone ordering.') }}
             </p>
         </div>
     </section>
 
     {{-- Our Story & Introduction --}}
-    <section class="reveal mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div class="grid items-center gap-10 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-12">
+    <section class="reveal mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div class="grid items-center gap-8 rounded-3xl border border-brand-border bg-white p-6 shadow-card sm:p-10 lg:grid-cols-12 lg:gap-10">
             <div class="lg:col-span-6">
                 <div class="overflow-hidden rounded-2xl bg-brand-light">
                     <img
@@ -34,29 +34,23 @@
                 </div>
             </div>
 
-            <div class="lg:col-span-6">
-                <p class="text-xs font-semibold uppercase tracking-wider text-brand-green">{{ __('Our Story') }}</p>
+            <div class="min-w-0 lg:col-span-6">
+                <p class="text-xs font-bold uppercase tracking-wider text-brand-green">{{ __('Our Story') }}</p>
                 <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-brand-black sm:text-3xl">
                     {{ __('Designed Around Everyday Households') }}
                 </h2>
-                <p class="mt-4 text-sm leading-relaxed text-brand-secondary sm:text-base">
+                <p class="mt-4 max-w-prose text-sm leading-relaxed text-brand-muted sm:text-base">
                     {{ __('Hulu Mart brings together essential grocery categories — from fresh fruits and vegetables, dairy, and daily bakery to Ethiopian pantry staples, drinks, and household products — in one clean, easy-to-browse online catalogue.') }}
                 </p>
-                <p class="mt-3 text-sm leading-relaxed text-brand-secondary sm:text-base">
+                <p class="mt-3 max-w-prose text-sm leading-relaxed text-brand-muted sm:text-base">
                     {{ __('Every item is priced transparently in Ethiopian Birr (ETB) with clear stock availability, and you can order directly by Telegram or phone without creating an account.') }}
                 </p>
 
-                <div class="mt-6 flex flex-wrap gap-3">
-                    <a
-                        href="{{ route('home') }}#featured-products"
-                        class="inline-flex items-center rounded-full bg-brand-green px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-dark"
-                    >
+                <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                    <a href="{{ route('home') }}#featured-products" class="btn-primary w-full sm:w-auto">
                         {{ __('Browse Products') }}
                     </a>
-                    <a
-                        href="{{ route('contact') }}"
-                        class="inline-flex items-center rounded-full border border-gray-300 px-6 py-3 text-sm font-semibold text-brand-black transition hover:border-brand-green hover:text-brand-green"
-                    >
+                    <a href="{{ route('contact') }}" class="btn-secondary w-full sm:w-auto">
                         {{ __('Contact Us') }}
                     </a>
                 </div>
@@ -65,30 +59,30 @@
     </section>
 
     {{-- Mission, Vision, and Core Values --}}
-    <section class="reveal border-y border-gray-200 bg-white py-14">
+    <section class="reveal border-y border-brand-border bg-white py-12 sm:py-16">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="grid gap-6 md:grid-cols-3">
-                <div class="rounded-3xl border border-gray-200 bg-brand-light p-8">
+            <div class="grid gap-5 md:grid-cols-3">
+                <div class="rounded-3xl border border-brand-border bg-brand-light p-6 sm:p-8">
                     <p class="text-xs font-bold uppercase tracking-wider text-brand-green">{{ __('Mission') }}</p>
                     <h3 class="mt-2 text-lg font-extrabold text-brand-black">{{ __('Simple Daily Browsing') }}</h3>
-                    <p class="mt-2 text-sm leading-relaxed text-brand-secondary">
+                    <p class="mt-2 max-w-prose text-sm leading-relaxed text-brand-muted">
                         {{ __('To provide quality groceries and household essentials with clear ETB pricing and a stress-free ordering experience by Telegram or phone.') }}
                     </p>
                 </div>
 
-                <div class="rounded-3xl border border-gray-200 bg-brand-light p-8">
+                <div class="rounded-3xl border border-brand-border bg-brand-light p-6 sm:p-8">
                     <p class="text-xs font-bold uppercase tracking-wider text-brand-green">{{ __('Vision') }}</p>
                     <h3 class="mt-2 text-lg font-extrabold text-brand-black">{{ __('Trusted Local Supermarket') }}</h3>
-                    <p class="mt-2 text-sm leading-relaxed text-brand-secondary">
-                        To be a reliable everyday supermarket destination where customers find everything they need in one place.
+                    <p class="mt-2 max-w-prose text-sm leading-relaxed text-brand-muted">
+                        {{ __('A trusted Ethiopian supermarket experience combining fresh goods with simple Telegram and phone ordering.') }}
                     </p>
                 </div>
 
-                <div class="rounded-3xl border border-gray-200 bg-brand-light p-8">
+                <div class="rounded-3xl border border-brand-border bg-brand-light p-6 sm:p-8">
                     <p class="text-xs font-bold uppercase tracking-wider text-brand-green">{{ __('Core Values') }}</p>
                     <h3 class="mt-2 text-lg font-extrabold text-brand-black">{{ __('Quality & Transparency') }}</h3>
-                    <p class="mt-2 text-sm leading-relaxed text-brand-secondary">
-                        Fresh selection, honest stock availability, clear ETB pricing, and respectful service on every order.
+                    <p class="mt-2 max-w-prose text-sm leading-relaxed text-brand-muted">
+                        {{ __('Quality selection, honest ETB pricing, and respectful customer care.') }}
                     </p>
                 </div>
             </div>
