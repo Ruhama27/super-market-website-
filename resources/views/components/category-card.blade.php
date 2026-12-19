@@ -2,10 +2,10 @@
 
 <a
     href="{{ route('home', ['category' => $category->slug]) }}#featured-products"
-    class="group flex flex-col justify-between rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-brand-green hover:shadow-md focus:outline-none focus:ring-2 focus:ring-brand-green"
+    class="group flex flex-col justify-between rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-brand-green hover:shadow-md active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-brand-green"
 >
     <div class="flex items-center justify-between">
-        <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-light text-brand-green transition group-hover:bg-brand-green group-hover:text-white">
+        <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-light text-brand-green transition duration-300 group-hover:scale-110 group-hover:bg-brand-green group-hover:text-white">
             @switch($category->slug)
                 @case('fruits-vegetables')
                     <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">

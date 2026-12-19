@@ -20,7 +20,7 @@
     </section>
 
     {{-- Our Story & Introduction --}}
-    <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <section class="reveal mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div class="grid items-center gap-10 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-12">
             <div class="lg:col-span-6">
                 <div class="overflow-hidden rounded-2xl bg-brand-light">
@@ -65,7 +65,7 @@
     </section>
 
     {{-- Mission, Vision, and Core Values --}}
-    <section class="border-y border-gray-200 bg-white py-14">
+    <section class="reveal border-y border-gray-200 bg-white py-14">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="grid gap-6 md:grid-cols-3">
                 <div class="rounded-3xl border border-gray-200 bg-brand-light p-8">
@@ -96,7 +96,7 @@
     </section>
 
     {{-- Ordering Experience --}}
-    <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <section class="reveal mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div class="grid items-center gap-8 lg:grid-cols-12">
             <div class="lg:col-span-5">
                 <p class="text-xs font-semibold uppercase tracking-wider text-brand-green">{{ __('Ordering Experience') }}</p>
@@ -135,7 +135,7 @@
     </section>
 
     {{-- Store Location & Contact --}}
-    <section class="border-t border-gray-200 bg-white py-14">
+    <section class="reveal border-t border-gray-200 bg-white py-14">
         <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <div class="mb-8 text-center">
                 <p class="text-xs font-semibold uppercase tracking-wider text-brand-green">{{ __('Visit Our Store') }}</p>

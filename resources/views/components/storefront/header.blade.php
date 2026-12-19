@@ -85,7 +85,17 @@
     </div>
 
     {{-- Mobile navigation drawer --}}
-    <div x-show="mobileMenuOpen" x-cloak class="border-t border-gray-200 bg-white px-4 py-4 lg:hidden">
+    <div
+        x-show="mobileMenuOpen"
+        x-cloak
+        x-transition:enter="transition ease-out duration-200"
+        x-transition:enter-start="opacity-0 -translate-y-2"
+        x-transition:enter-end="opacity-100 translate-y-0"
+        x-transition:leave="transition ease-in duration-150"
+        x-transition:leave-start="opacity-100 translate-y-0"
+        x-transition:leave-end="opacity-0 -translate-y-2"
+        class="border-t border-gray-200 bg-white px-4 py-4 lg:hidden"
+    >
         <nav aria-label="Mobile" class="flex flex-col space-y-1.5 text-sm font-semibold text-brand-black">
             <a href="{{ route('home') }}" @click="mobileMenuOpen = false" class="rounded-lg px-3 py-2 {{ request()->routeIs('home') ? 'text-brand-green' : '' }} hover:bg-brand-light">{{ __('Home') }}</a>
             <a href="{{ route('home') }}#categories" @click="mobileMenuOpen = false" class="rounded-lg px-3 py-2 hover:bg-brand-light">{{ __('Categories') }}</a>

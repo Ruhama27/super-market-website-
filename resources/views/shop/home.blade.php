@@ -5,29 +5,29 @@
     <section class="border-b border-gray-200 bg-white">
         <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-16">
             <div class="lg:col-span-6">
-                <span class="inline-flex items-center gap-2 rounded-full bg-brand-light px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-brand-dark">
-                    <span class="h-2 w-2 rounded-full bg-brand-green"></span>
+                <span class="animate-fade-up inline-flex items-center gap-2 rounded-full bg-brand-light px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-brand-dark">
+                    <span class="h-2 w-2 animate-pulse rounded-full bg-brand-green"></span>
                     {{ __('Hulu Mart • Ethiopia') }}
                 </span>
 
-                <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-brand-black sm:text-5xl sm:leading-tight">
+                <h1 class="animate-fade-up animate-delay-100 mt-4 text-3xl font-extrabold tracking-tight text-brand-black sm:text-5xl sm:leading-tight">
                     {{ __('Everything You Need,') }} <span class="text-brand-green">{{ __('All in One Place.') }}</span>
                 </h1>
 
-                <p class="mt-4 max-w-xl text-base leading-relaxed text-brand-secondary sm:text-lg">
+                <p class="animate-fade-up animate-delay-200 mt-4 max-w-xl text-base leading-relaxed text-brand-secondary sm:text-lg">
                     {{ __('Discover fresh groceries, everyday essentials, and quality products at great prices. Your everyday shopping, made easier with HULU MART.') }}
                 </p>
 
-                <div class="mt-8 flex flex-wrap items-center gap-3">
+                <div class="animate-fade-up animate-delay-300 mt-8 flex flex-wrap items-center gap-3">
                     <a
                         href="#featured-products"
-                        class="inline-flex items-center justify-center rounded-full bg-brand-green px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-green focus:ring-offset-2"
+                        class="inline-flex items-center justify-center rounded-full bg-brand-green px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-md active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-brand-green focus:ring-offset-2"
                     >
                         {{ __('Browse Products') }}
                     </a>
                     <a
                         href="{{ route('about') }}"
-                        class="inline-flex items-center justify-center rounded-full border border-gray-300 bg-white px-7 py-3.5 text-sm font-semibold text-brand-black transition hover:border-brand-green hover:text-brand-green focus:outline-none focus:ring-2 focus:ring-brand-green focus:ring-offset-2"
+                        class="inline-flex items-center justify-center rounded-full border border-gray-300 bg-white px-7 py-3.5 text-sm font-semibold text-brand-black transition duration-200 hover:-translate-y-0.5 hover:border-brand-green hover:text-brand-green active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-brand-green focus:ring-offset-2"
                     >
                         {{ __('About Us') }}
                     </a>
@@ -49,8 +49,8 @@
                 </dl>
             </div>
 
-            <div class="lg:col-span-6">
-                <div class="relative overflow-hidden rounded-3xl border border-gray-200 bg-brand-light shadow-md">
+            <div class="animate-fade-up animate-delay-200 lg:col-span-6">
+                <div class="animate-float-slow relative overflow-hidden rounded-3xl border border-gray-200 bg-brand-light shadow-md transition duration-500 hover:shadow-xl">
                     <img
                         src="{{ asset('images/hero-groceries.jpg') }}"
                         alt="Fresh fruits, vegetables, artisan bread, milk, and roasted coffee beans at Hulu Mart"
@@ -65,7 +65,7 @@
     </section>
 
     {{-- Categories Section --}}
-    <section id="categories" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <section id="categories" class="reveal mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
                 <p class="text-xs font-semibold uppercase tracking-wider text-brand-green">{{ __('Browse Aisles') }}</p>
@@ -92,7 +92,7 @@
     </section>
 
     {{-- Featured Products --}}
-    <section id="featured-products" class="border-y border-gray-200 bg-white py-14">
+    <section id="featured-products" class="reveal border-y border-gray-200 bg-white py-14">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <div>
@@ -130,7 +130,7 @@
     </section>
 
     {{-- About HULU MART Section --}}
-    <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <section class="reveal mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div class="grid items-center gap-10 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-12">
             <div class="lg:col-span-5">
                 <div class="overflow-hidden rounded-2xl bg-brand-light">
@@ -188,7 +188,7 @@
     </section>
 
     {{-- Why Choose HULU MART? --}}
-    <section class="border-y border-gray-200 bg-white py-14">
+    <section class="reveal border-y border-gray-200 bg-white py-14">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="max-w-2xl">
                 <p class="text-xs font-semibold uppercase tracking-wider text-brand-green">{{ __('The Hulu Mart Standard') }}</p>
@@ -205,7 +205,7 @@
                     ['title' => 'Customer Satisfaction', 'desc' => 'Honest stock availability and attentive service on every Telegram or phone order.'],
                     ['title' => 'Easy Telegram & Phone Ordering', 'desc' => 'Browse the catalogue and order directly by Telegram or phone — no account required.'],
                 ] as $index => $benefit)
-                    <div class="rounded-2xl border border-gray-200 bg-brand-light p-5 transition hover:border-brand-green/50">
+                    <div class="rounded-2xl border border-gray-200 bg-brand-light p-5 transition duration-300 hover:-translate-y-1 hover:border-brand-green/50 hover:shadow-md">
                         <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-green text-xs font-bold text-white">
                             0{{ $index + 1 }}
                         </span>
@@ -219,7 +219,7 @@
 
     {{-- Fresh Arrivals --}}
     @if ($freshArrivals->isNotEmpty())
-        <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <section class="reveal mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
             <div class="flex items-end justify-between">
                 <div>
                     <p class="text-xs font-semibold uppercase tracking-wider text-brand-green">{{ __('Just Stocked') }}</p>
@@ -241,7 +241,7 @@
     @endif
 
     {{-- Supermarket Gallery --}}
-    <section class="border-t border-gray-200 bg-white py-14">
+    <section class="reveal border-t border-gray-200 bg-white py-14">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                 <div>
@@ -277,7 +277,7 @@
         $telegramUrl = trim((string) config('hulumart.contact.telegram_url'));
         $primaryPhone = config('hulumart.contact.phones.0');
     @endphp
-    <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <section class="reveal mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div class="flex flex-col items-start justify-between gap-6 rounded-3xl bg-brand-dark px-6 py-10 text-white shadow-sm sm:px-10 lg:flex-row lg:items-center">
             <div class="max-w-2xl">
                 <span class="inline-flex rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">
