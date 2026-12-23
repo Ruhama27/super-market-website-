@@ -214,10 +214,10 @@ class PagesAndContactTest extends TestCase
         $response->assertSee('gallery-produce.jpg');
     }
 
-    public function test_no_authentication_or_admin_routes_exist(): void
+    public function test_no_customer_authentication_routes_exist_and_admin_requires_login(): void
     {
         $this->get('/login')->assertNotFound();
         $this->get('/register')->assertNotFound();
-        $this->get('/admin')->assertNotFound();
+        $this->get('/admin')->assertRedirect(route('admin.login'));
     }
 }

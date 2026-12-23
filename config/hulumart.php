@@ -20,4 +20,15 @@ return [
         'telegram_url' => env('HULU_TELEGRAM_URL'),
         'hours' => env('HULU_CONTACT_HOURS'),
     ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Initial Admin Account (seeded via AdminUserSeeder when env vars are set)
+    |--------------------------------------------------------------------------
+    */
+    'admin' => [
+        'name' => env('HULU_ADMIN_NAME', 'Hulu Mart Admin'),
+        'email' => env('HULU_ADMIN_EMAIL'),
+        'password' => env('HULU_ADMIN_PASSWORD'),
+    ],
 ];
