@@ -46,19 +46,7 @@ class ShopController extends Controller
             : null;
 
         $featuredProducts = $isUnfiltered
-            ? $this->hydrateProducts(Cache::remember(
-                self::CACHE_KEY_FEATURED_PRODUCTS,
-                now()->addMinutes(10),
-                fn (): array => $this->serializeProducts(
-                    Product::query()
-                        ->with('category')
-                        ->active()
-                        ->whereHas('category', fn ($query) => $query->active())
-                        ->orderBy('id')
-                        ->take(12)
-                        ->get()
-                )
-            ))
+            ? collect()
             : Product::query()
                 ->with('category')
                 ->active()
@@ -69,24 +57,9 @@ class ShopController extends Controller
                 )
                 ->search($search)
                 ->orderBy('id')
-                ->take(12)
                 ->get();
 
-        $freshArrivals = $isUnfiltered
-            ? $this->hydrateProducts(Cache::remember(
-                self::CACHE_KEY_FRESH_ARRIVALS,
-                now()->addMinutes(10),
-                fn (): array => $this->serializeProducts(
-                    Product::query()
-                        ->with('category')
-                        ->active()
-                        ->whereHas('category', fn ($query) => $query->active())
-                        ->latest('id')
-                        ->take(4)
-                        ->get()
-                )
-            ))
-            : collect();
+        $freshArrivals = collect();
 
         return view('shop.home', [
             'search' => $search,

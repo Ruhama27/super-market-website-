@@ -8,49 +8,48 @@ use Illuminate\Database\Seeder;
 class CategorySeeder extends Seeder
 {
     /**
-     * Seed the seven Hulu Mart supermarket categories idempotently.
+     * Seed the six Hulu Mart supermarket categories idempotently.
      */
     public function run(): void
     {
         $categories = [
             [
-                'name' => 'Fruits & Vegetables',
-                'slug' => 'fruits-vegetables',
-                'description' => 'Farm-fresh Ethiopian produce, seasonal fruits, leafy greens, onions, and tomatoes.',
-            ],
-            [
-                'name' => 'Dairy & Eggs',
-                'slug' => 'dairy-eggs',
-                'description' => 'Fresh milk, traditional ayib, butter, yogurt, cheese, and farm eggs.',
-            ],
-            [
-                'name' => 'Bakery',
-                'slug' => 'bakery',
-                'description' => 'Daily baked bread, teff injera packs, rolls, and pastries.',
-            ],
-            [
-                'name' => 'Meat & Fish',
-                'slug' => 'meat-fish',
-                'description' => 'Fresh beef cuts, poultry, and locally sourced fish fillets.',
-            ],
-            [
-                'name' => 'Pantry & Groceries',
-                'slug' => 'pantry-groceries',
-                'description' => 'Teff flour, Shiro, Berbere, cooking oils, pasta, rice, sugar, and Ethiopian coffee.',
-            ],
-            [
-                'name' => 'Drinks',
-                'slug' => 'drinks',
+                'name' => 'Beverages',
+                'slug' => 'beverages',
                 'description' => 'Mineral water, natural fruit juices, soft drinks, tea, and roasted coffee.',
             ],
             [
-                'name' => 'Household Products',
-                'slug' => 'household-products',
-                'description' => 'Cleaning supplies, laundry detergents, dish soap, and everyday home essentials.',
+                'name' => 'Cleaning',
+                'slug' => 'cleaning',
+                'description' => 'Cleaning supplies, laundry detergents, dish soap, and surface care essentials.',
+            ],
+            [
+                'name' => 'Dairy',
+                'slug' => 'dairy',
+                'description' => 'Fresh milk, traditional ayib, butter, yogurt, cheese, and farm eggs.',
+            ],
+            [
+                'name' => 'General',
+                'slug' => 'general',
+                'description' => 'Everyday household, personal care, and general supermarket essentials.',
+            ],
+            [
+                'name' => 'PASTINA',
+                'slug' => 'pastina',
+                'description' => 'Pasta, macaroni, spaghetti, noodles, and quick-cook pantry favorites.',
+            ],
+            [
+                'name' => 'Pantry & Grains',
+                'slug' => 'pantry-grains',
+                'description' => 'Teff flour, Shiro, Berbere, cooking oils, rice, sugar, and whole grains.',
             ],
         ];
 
+        $slugs = [];
+
         foreach ($categories as $category) {
+            $slugs[] = $category['slug'];
+
             Category::query()->updateOrCreate(
                 ['slug' => $category['slug']],
                 [
@@ -60,5 +59,7 @@ class CategorySeeder extends Seeder
                 ]
             );
         }
+
+        Category::query()->whereNotIn('slug', $slugs)->delete();
     }
 }

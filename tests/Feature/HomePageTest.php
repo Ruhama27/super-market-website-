@@ -56,7 +56,6 @@ class HomePageTest extends TestCase
 
         ShopController::clearHomeCache();
         $this->assertFalse(Cache::has(ShopController::CACHE_KEY_CATEGORIES));
-        $this->assertFalse(Cache::has(ShopController::CACHE_KEY_FEATURED_PRODUCTS));
 
         $response = $this->get(route('home'));
 
@@ -67,8 +66,6 @@ class HomePageTest extends TestCase
         $response->assertSee('height="756"', false);
 
         $this->assertTrue(Cache::has(ShopController::CACHE_KEY_CATEGORIES));
-        $this->assertTrue(Cache::has(ShopController::CACHE_KEY_FEATURED_PRODUCTS));
-        $this->assertTrue(Cache::has(ShopController::CACHE_KEY_FRESH_ARRIVALS));
 
         ShopController::clearHomeCache();
         $this->assertFalse(Cache::has(ShopController::CACHE_KEY_CATEGORIES));
@@ -94,10 +91,16 @@ class HomePageTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee($activeCategory->name);
-        $response->assertSee($activeProduct->name);
-        $response->assertSee('ETB 145.00');
         $response->assertDontSee($inactiveCategory->name);
+        $response->assertDontSee($activeProduct->name);
         $response->assertDontSee('Archived Product');
+
+        $categoryResponse = $this->get(route('home', ['category' => $activeCategory->slug]));
+
+        $categoryResponse->assertStatus(200);
+        $categoryResponse->assertSee($activeProduct->name);
+        $categoryResponse->assertSee('ETB 145.00');
+        $categoryResponse->assertDontSee('Archived Product');
     }
 
     public function test_home_page_search_filters_products(): void

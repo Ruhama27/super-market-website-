@@ -74,8 +74,11 @@ class DatabaseSchemaAndRelationshipsTest extends TestCase
         $this->seed(DatabaseSeeder::class);
         $this->seed(DatabaseSeeder::class);
 
-        $this->assertSame(7, Category::query()->count());
-        $this->assertSame(17, Product::query()->count());
+        $this->assertSame(
+            ['Beverages', 'Cleaning', 'Dairy', 'General', 'PASTINA', 'Pantry & Grains'],
+            Category::query()->orderBy('id')->pluck('name')->all()
+        );
+        $this->assertSame(0, Product::query()->count());
     }
 
     public function test_is_admin_cannot_be_mass_assigned(): void

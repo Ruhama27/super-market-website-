@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Http\Controllers\ShopController;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -18,5 +19,7 @@ class DatabaseSeeder extends Seeder
                 ProductSeeder::class,
             ]);
         });
+
+        ShopController::clearHomeCache();
     }
 }
