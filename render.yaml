@@ -53,3 +53,9 @@ services:
         sync: false
       - key: HULU_TELEGRAM_URL
         sync: false
+      - key: HULU_ADMIN_NAME
+        value: "Hulu Mart Admin"
+      - key: HULU_ADMIN_EMAIL
+        sync: false
+      - key: HULU_ADMIN_PASSWORD
+        sync: false
