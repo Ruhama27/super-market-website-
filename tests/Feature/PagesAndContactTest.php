@@ -211,7 +211,7 @@ class PagesAndContactTest extends TestCase
         $response->assertSee('About HULU MART');
         $response->assertSee('Why Choose HULU MART?');
         $response->assertSee('Freshness Across Every Shelf');
-        $response->assertSee('gallery-produce.jpg');
+        $response->assertSee('gallery-store-home.jpg');
     }
 
     public function test_no_customer_authentication_routes_exist_and_admin_requires_login(): void

@@ -548,16 +548,16 @@
 
             <div class="mt-7 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
                 <div class="overflow-hidden rounded-2xl border border-brand-border bg-brand-light">
-                    <img src="{{ asset('images/gallery-produce.jpg') }}" alt="Fresh avocados, tomatoes, red onions, and greens" width="1152" height="864" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-300 hover:scale-105">
+                    <img src="{{ asset('images/gallery-store-home.jpg') }}" alt="Hulu Mart pillows, bedding, and home goods display" width="1152" height="864" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-300 hover:scale-105">
                 </div>
                 <div class="overflow-hidden rounded-2xl border border-brand-border bg-brand-light">
-                    <img src="{{ asset('images/gallery-pantry.jpg') }}" alt="Ethiopian coffee beans, grains, spices, and cooking oil" width="1152" height="864" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-300 hover:scale-105">
+                    <img src="{{ asset('images/gallery-store-pantry.jpg') }}" alt="Hulu Mart pantry shelves with dairy powder, oats, sauces, and cooking oils" width="1152" height="864" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-300 hover:scale-105">
                 </div>
                 <div class="overflow-hidden rounded-2xl border border-brand-border bg-brand-light">
-                    <img src="{{ asset('images/gallery-bakery-dairy.jpg') }}" alt="Freshly baked bread, milk bottle, and farm eggs" width="1152" height="864" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-300 hover:scale-105">
+                    <img src="{{ asset('images/gallery-store-beverages.jpg') }}" alt="Hulu Mart beverages, wine, and spirits shelf" width="1152" height="864" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-300 hover:scale-105">
                 </div>
                 <div class="overflow-hidden rounded-2xl border border-brand-border bg-brand-light">
-                    <img src="{{ asset('images/about-supermarket.jpg') }}" alt="Clean supermarket produce display" width="1200" height="675" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-300 hover:scale-105">
+                    <img src="{{ asset('images/gallery-store-personal-care.jpg') }}" alt="Hulu Mart personal care, lotions, shampoos, and skincare shelves" width="1152" height="864" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-300 hover:scale-105">
                 </div>
             </div>
         </div>
