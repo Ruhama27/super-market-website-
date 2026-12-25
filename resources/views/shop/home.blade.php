@@ -481,10 +481,10 @@
             <div class="lg:col-span-5">
                 <div class="overflow-hidden rounded-2xl bg-brand-light">
                     <img
-                        src="{{ asset('images/about-supermarket.jpg') }}"
-                        alt="Clean and organized fresh produce aisle at Hulu Mart"
-                        width="1200"
-                        height="675"
+                        src="{{ asset('images/about-shelves.jpg') }}"
+                        alt="Well-stocked Hulu Mart shelves with pantry staples, grains, pasta, and baby care"
+                        width="1152"
+                        height="864"
                         loading="lazy"
                         class="aspect-[4/3] w-full object-cover"
                     >
