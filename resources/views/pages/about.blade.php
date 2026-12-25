@@ -25,10 +25,10 @@
             <div class="lg:col-span-6">
                 <div class="overflow-hidden rounded-2xl bg-brand-light">
                     <img
-                        src="{{ asset('images/about-supermarket.jpg') }}"
-                        alt="Hulu Mart supermarket produce aisle"
-                        width="1200"
-                        height="675"
+                        src="{{ asset('images/about-story-shelves.jpg') }}"
+                        alt="Hulu Mart shelves with pantry essentials, baby care, dairy powder, and cleaning supplies"
+                        width="1152"
+                        height="864"
                         class="aspect-[4/3] w-full object-cover"
                     >
                 </div>
