@@ -91,12 +91,12 @@
                     {{-- Main 3D Showcase Image --}}
                     <div class="relative overflow-hidden rounded-3xl border border-white bg-brand-light shadow-card-hover ring-1 ring-brand-border">
                         <img
-                            src="{{ asset('images/hero-groceries.jpg') }}"
-                            alt="Fresh fruits, vegetables, artisan bread, milk, and roasted coffee beans at Hulu Mart"
-                            width="1344"
-                            height="756"
+                            src="{{ asset('images/hero-storefront.jpg') }}"
+                            alt="Hulu Mart storefront — All You Need, Debre Birhan"
+                            width="1280"
+                            height="960"
                             fetchpriority="high"
-                            class="aspect-[16/10] w-full object-cover"
+                            class="aspect-[4/3] w-full object-cover object-top"
                         >
                     </div>
 
