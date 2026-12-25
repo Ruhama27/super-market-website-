@@ -194,7 +194,7 @@
                         class="pointer-events-none absolute inset-4 rounded-[2rem] bg-brand-soft/75 blur-2xl"
                     ></div>
 
-                    {{-- Layer 1 (Back Left): Supermarket Produce Aisle --}}
+                    {{-- Layer 1 (Back Left): Beverages & Drinks Shelf --}}
                     <div
                         style="--stack-rot: -6deg; --stack-delay: 80ms;"
                         class="cat-stack-entrance absolute left-0 top-6 z-10 w-[52%] sm:top-8 sm:w-[48%]"
@@ -209,17 +209,17 @@
                             class="cat-stack-layer overflow-hidden rounded-2xl border-2 border-white bg-white shadow-card"
                         >
                             <img
-                                src="{{ asset('images/about-supermarket.jpg') }}"
-                                alt="Fresh supermarket fruits and vegetables aisle"
-                                width="1200"
-                                height="675"
+                                src="{{ asset('images/stack-beverages.jpg') }}"
+                                alt="Hulu Mart beverages, drinks, and specialty shelves"
+                                width="1152"
+                                height="864"
                                 loading="lazy"
                                 class="aspect-[4/3] w-full object-cover"
                             >
                         </div>
                     </div>
 
-                    {{-- Layer 2 (Back Right): Pantry & Coffee Essentials --}}
+                    {{-- Layer 2 (Back Right): Pantry, Baby Care & Cleaning Shelves --}}
                     <div
                         style="--stack-rot: 5deg; --stack-delay: 160ms;"
                         class="cat-stack-entrance absolute right-0 top-0 z-20 w-[50%] sm:w-[46%]"
@@ -234,17 +234,17 @@
                             class="cat-stack-layer overflow-hidden rounded-2xl border-2 border-white bg-white shadow-card"
                         >
                             <img
-                                src="{{ asset('images/gallery-pantry.jpg') }}"
-                                alt="Ethiopian coffee beans, grains, spices, and pantry essentials"
-                                width="1152"
-                                height="864"
+                                src="{{ asset('images/stack-pantry.jpg') }}"
+                                alt="Hulu Mart pantry staples, dairy powder, baby care, and cleaning aisles"
+                                width="1280"
+                                height="960"
                                 loading="lazy"
                                 class="aspect-[4/3] w-full object-cover"
                             >
                         </div>
                     </div>
 
-                    {{-- Layer 3 (Center Hero Layer): Fresh Fruits & Vegetables --}}
+                    {{-- Layer 3 (Center Hero Layer): Personal Care & Storefront Counter --}}
                     <div
                         style="--stack-rot: -2deg; --stack-delay: 240ms;"
                         class="cat-stack-entrance absolute left-[20%] top-[18%] z-30 w-[60%] sm:left-[22%] sm:top-[16%] sm:w-[56%]"
@@ -259,8 +259,8 @@
                             class="cat-stack-layer animate-float-slow overflow-hidden rounded-3xl border-4 border-white bg-white shadow-card-hover ring-1 ring-brand-border"
                         >
                             <img
-                                src="{{ asset('images/gallery-produce.jpg') }}"
-                                alt="Fresh avocados, tomatoes, red onions, and leafy greens"
+                                src="{{ asset('images/stack-personal-care.jpg') }}"
+                                alt="Hulu Mart personal care products, cosmetics, and beverage counter"
                                 width="1152"
                                 height="864"
                                 loading="lazy"
@@ -269,7 +269,7 @@
                         </div>
                     </div>
 
-                    {{-- Layer 4 (Front Left): Bakery & Dairy --}}
+                    {{-- Layer 4 (Front Left): Home Goods & Bedding --}}
                     <div
                         style="--stack-rot: 4deg; --stack-delay: 320ms;"
                         class="cat-stack-entrance absolute bottom-2 left-[4%] z-40 w-[46%] sm:bottom-3 sm:left-[6%] sm:w-[44%]"
@@ -284,17 +284,17 @@
                             class="cat-stack-layer animate-float-alt overflow-hidden rounded-2xl border-2 border-white bg-white shadow-card-hover"
                         >
                             <img
-                                src="{{ asset('images/gallery-bakery-dairy.jpg') }}"
-                                alt="Freshly baked bread loaves, milk bottle, and farm eggs"
-                                width="1152"
-                                height="864"
+                                src="{{ asset('images/stack-home-textiles.jpg') }}"
+                                alt="Hulu Mart pillows, bedding, and household items"
+                                width="1280"
+                                height="960"
                                 loading="lazy"
                                 class="aspect-[4/3] w-full object-cover"
                             >
                         </div>
                     </div>
 
-                    {{-- Layer 5 (Front Right): Fresh Groceries Composition --}}
+                    {{-- Layer 5 (Front Right): Kitchenware & Servingware --}}
                     <div
                         style="--stack-rot: -4deg; --stack-delay: 400ms;"
                         class="cat-stack-entrance absolute bottom-0 right-[2%] z-50 w-[44%] sm:bottom-2 sm:right-[4%] sm:w-[42%]"
@@ -309,10 +309,10 @@
                             class="cat-stack-layer overflow-hidden rounded-2xl border-2 border-white bg-white shadow-card-hover ring-1 ring-brand-green/20"
                         >
                             <img
-                                src="{{ asset('images/hero-groceries.jpg') }}"
-                                alt="Assorted fresh fruits, vegetables, bread, milk, and coffee"
-                                width="1344"
-                                height="756"
+                                src="{{ asset('images/stack-kitchenware.jpg') }}"
+                                alt="Hulu Mart kitchenware, flasks, servingware, and home decor"
+                                width="1280"
+                                height="960"
                                 loading="lazy"
                                 class="aspect-[4/3] w-full object-cover"
                             >

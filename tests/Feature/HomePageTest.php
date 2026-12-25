@@ -62,8 +62,8 @@ class HomePageTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('fetchpriority="high"', false);
         $response->assertSee('loading="lazy"', false);
-        $response->assertSee('width="1344"', false);
-        $response->assertSee('height="756"', false);
+        $response->assertSee('width="1280"', false);
+        $response->assertSee('height="960"', false);
 
         $this->assertTrue(Cache::has(ShopController::CACHE_KEY_CATEGORIES));
 
