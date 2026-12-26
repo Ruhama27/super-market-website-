@@ -28,6 +28,16 @@ class LoginRequest extends FormRequest
     }
 
     /**
+     * Normalize email input so mobile auto-capitalization or extra spaces do not break login.
+     */
+    protected function prepareForValidation(): void
+    {
+        $this->merge([
+            'email' => strtolower(trim((string) $this->input('email'))),
+        ]);
+    }
+
+    /**
      * Attempt to authenticate the admin user with rate limiting.
      *
      * @throws ValidationException
@@ -36,7 +46,10 @@ class LoginRequest extends FormRequest
     {
         $this->ensureIsNotRateLimited();
 
-        $credentials = $this->only('email', 'password');
+        $credentials = [
+            'email' => strtolower(trim((string) $this->input('email'))),
+            'password' => trim((string) $this->input('password')),
+        ];
         $remember = $this->boolean('remember');
 
         if (! Auth::attempt($credentials, $remember)) {
