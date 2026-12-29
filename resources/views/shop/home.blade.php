@@ -5,6 +5,9 @@
         $telegramUrl = trim((string) config('hulumart.contact.telegram_url'));
         $phones = config('hulumart.contact.phones', []);
         $primaryPhone = $phones[0] ?? null;
+        $address = trim((string) config('hulumart.contact.address'));
+        $hours = trim((string) config('hulumart.contact.hours'));
+        $mapUrl = trim((string) config('hulumart.contact.map_url'));
     @endphp
 
     {{-- Hero Section: Single Clear Primary CTA + Interactive 3D Stage + Subtle Floating Leaves --}}
@@ -45,15 +48,42 @@
                             </svg>
                         </a>
                     </span>
-                    <span data-magnetic="6" class="magnetic-wrap w-full sm:w-auto">
-                        <a
-                            href="#categories"
-                            class="btn-secondary magnetic-btn w-full px-7 py-3.5 text-base sm:w-auto"
-                        >
-                            {{ __('Explore Categories') }}
-                        </a>
-                    </span>
                 </div>
+
+                @if ($address !== '' || $hours !== '' || $mapUrl !== '')
+                    <div class="animate-fade-up animate-delay-300 mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-brand-border pt-5 text-xs font-medium text-brand-muted sm:text-sm">
+                        @if ($address !== '')
+                            <span class="inline-flex items-center gap-1.5 text-brand-black">
+                                <svg class="h-4 w-4 shrink-0 text-brand-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                                </svg>
+                                <span>{{ __($address) }}</span>
+                            </span>
+                        @endif
+
+                        @if ($hours !== '')
+                            <span class="inline-flex items-center gap-1.5">
+                                <svg class="h-4 w-4 shrink-0 text-brand-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                <span>{{ $hours }}</span>
+                            </span>
+                        @endif
+
+                        @if ($mapUrl !== '')
+                            <a
+                                href="{{ $mapUrl }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center gap-1 font-semibold text-brand-green underline-offset-4 transition hover:text-brand-dark hover:underline"
+                            >
+                                <span>{{ __('View on Google Maps') }}</span>
+                                <span aria-hidden="true">&rarr;</span>
+                            </a>
+                        @endif
+                    </div>
+                @endif
             </div>
 
             {{-- Interactive 3D Hero Stage (degrades gracefully to static image on touch/mobile) --}}
@@ -90,208 +120,15 @@
         </div>
     </section>
 
-    {{-- Categories Section: 2-Column 3D Image Stack Intro + Scroll-Driven Category Cards --}}
+    {{-- Categories Section: Clean Database-Driven Category Cards --}}
     <section id="categories" class="reveal mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-        {{-- 1. Category Introduction (Text Left, 5-Layer 3D Image Stack Right) --}}
-        <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            {{-- Left Column: Staggered Text Content in Subtle Glass Panel --}}
-            <div class="glass-panel min-w-0 rounded-3xl p-6 sm:p-8 lg:col-span-5">
-                <p
-                    style="--stagger-delay: 0ms;"
-                    class="stagger-item glass-green-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider"
-                >
-                    <span class="h-1.5 w-1.5 rounded-full bg-brand-green" aria-hidden="true"></span>
-                    <span>{{ __('DISCOVER HULU MART') }}</span>
-                </p>
-
-                <h2
-                    style="--stagger-delay: 90ms;"
-                    class="stagger-item mt-4 break-words text-3xl font-extrabold leading-tight tracking-tight text-brand-black sm:text-4xl"
-                >
-                    {{ __('Explore Our Categories') }}
-                </h2>
-
-                <p
-                    style="--stagger-delay: 180ms;"
-                    class="stagger-item mt-3 max-w-lg text-sm leading-relaxed text-brand-muted sm:text-base"
-                >
-                    {{ __('From fresh farm produce to everyday essentials, discover everything you need in one place.') }}
-                </p>
-
-                <div style="--stagger-delay: 260ms;" class="stagger-item mt-6">
-                    <span data-magnetic="7" class="magnetic-wrap w-full sm:w-auto">
-                        <a
-                            href="#category-grid"
-                            class="btn-primary magnetic-btn w-full px-7 py-3.5 sm:w-auto"
-                        >
-                            <span>{{ __('Explore All Categories') }}</span>
-                            <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" />
-                            </svg>
-                        </a>
-                    </span>
-                </div>
-            </div>
-
-            {{-- Right Column: Overlapping 3D Grocery Image Stack (5 layers) --}}
-            <div class="lg:col-span-7">
-                <div
-                    data-cat-stack
-                    class="cat-stack-stage relative mx-auto h-[290px] w-full max-w-xl sm:h-[360px] lg:h-[420px]"
-                >
-                    {{-- Ambient soft green backdrop --}}
-                    <div
-                        aria-hidden="true"
-                        class="pointer-events-none absolute inset-4 rounded-[2rem] bg-brand-soft/75 blur-2xl"
-                    ></div>
-
-                    {{-- Layer 1 (Back Left): Beverages & Drinks Shelf --}}
-                    <div
-                        style="--stack-rot: -6deg; --stack-delay: 80ms;"
-                        class="cat-stack-entrance absolute left-0 top-6 z-10 w-[52%] sm:top-8 sm:w-[48%]"
-                    >
-                        <div
-                            data-stack-layer
-                            data-depth-y="-12"
-                            data-depth-x="-10"
-                            data-rot="-6"
-                            data-rot-shift="-1.5"
-                            data-scale-shift="0.02"
-                            class="cat-stack-layer overflow-hidden rounded-2xl border-2 border-white bg-white shadow-card"
-                        >
-                            <img
-                                src="{{ asset('images/stack-beverages.jpg') }}"
-                                alt="Hulu Mart beverages, drinks, and specialty shelves"
-                                width="1152"
-                                height="864"
-                                loading="lazy"
-                                class="aspect-[4/3] w-full object-cover"
-                            >
-                        </div>
-                    </div>
-
-                    {{-- Layer 2 (Back Right): Pantry, Baby Care & Cleaning Shelves --}}
-                    <div
-                        style="--stack-rot: 5deg; --stack-delay: 160ms;"
-                        class="cat-stack-entrance absolute right-0 top-0 z-20 w-[50%] sm:w-[46%]"
-                    >
-                        <div
-                            data-stack-layer
-                            data-depth-y="-18"
-                            data-depth-x="12"
-                            data-rot="5"
-                            data-rot-shift="2"
-                            data-scale-shift="0.025"
-                            class="cat-stack-layer overflow-hidden rounded-2xl border-2 border-white bg-white shadow-card"
-                        >
-                            <img
-                                src="{{ asset('images/stack-pantry.jpg') }}"
-                                alt="Hulu Mart pantry staples, dairy powder, baby care, and cleaning aisles"
-                                width="1280"
-                                height="960"
-                                loading="lazy"
-                                class="aspect-[4/3] w-full object-cover"
-                            >
-                        </div>
-                    </div>
-
-                    {{-- Layer 3 (Center Hero Layer): Personal Care & Storefront Counter --}}
-                    <div
-                        style="--stack-rot: -2deg; --stack-delay: 240ms;"
-                        class="cat-stack-entrance absolute left-[20%] top-[18%] z-30 w-[60%] sm:left-[22%] sm:top-[16%] sm:w-[56%]"
-                    >
-                        <div
-                            data-stack-layer
-                            data-depth-y="14"
-                            data-depth-x="0"
-                            data-rot="-2"
-                            data-rot-shift="1.2"
-                            data-scale-shift="0.03"
-                            class="cat-stack-layer animate-float-slow overflow-hidden rounded-3xl border-4 border-white bg-white shadow-card-hover ring-1 ring-brand-border"
-                        >
-                            <img
-                                src="{{ asset('images/stack-personal-care.jpg') }}"
-                                alt="Hulu Mart personal care products, cosmetics, and beverage counter"
-                                width="1152"
-                                height="864"
-                                loading="lazy"
-                                class="aspect-[4/3] w-full object-cover"
-                            >
-                        </div>
-                    </div>
-
-                    {{-- Layer 4 (Front Left): Home Goods & Bedding --}}
-                    <div
-                        style="--stack-rot: 4deg; --stack-delay: 320ms;"
-                        class="cat-stack-entrance absolute bottom-2 left-[4%] z-40 w-[46%] sm:bottom-3 sm:left-[6%] sm:w-[44%]"
-                    >
-                        <div
-                            data-stack-layer
-                            data-depth-y="22"
-                            data-depth-x="-14"
-                            data-rot="4"
-                            data-rot-shift="-2"
-                            data-scale-shift="0.025"
-                            class="cat-stack-layer animate-float-alt overflow-hidden rounded-2xl border-2 border-white bg-white shadow-card-hover"
-                        >
-                            <img
-                                src="{{ asset('images/stack-home-textiles.jpg') }}"
-                                alt="Hulu Mart pillows, bedding, and household items"
-                                width="1280"
-                                height="960"
-                                loading="lazy"
-                                class="aspect-[4/3] w-full object-cover"
-                            >
-                        </div>
-                    </div>
-
-                    {{-- Layer 5 (Front Right): Kitchenware & Servingware --}}
-                    <div
-                        style="--stack-rot: -4deg; --stack-delay: 400ms;"
-                        class="cat-stack-entrance absolute bottom-0 right-[2%] z-50 w-[44%] sm:bottom-2 sm:right-[4%] sm:w-[42%]"
-                    >
-                        <div
-                            data-stack-layer
-                            data-depth-y="28"
-                            data-depth-x="14"
-                            data-rot="-4"
-                            data-rot-shift="2.4"
-                            data-scale-shift="0.03"
-                            class="cat-stack-layer overflow-hidden rounded-2xl border-2 border-white bg-white shadow-card-hover ring-1 ring-brand-green/20"
-                        >
-                            <img
-                                src="{{ asset('images/stack-kitchenware.jpg') }}"
-                                alt="Hulu Mart kitchenware, flasks, servingware, and home decor"
-                                width="1280"
-                                height="960"
-                                loading="lazy"
-                                class="aspect-[4/3] w-full object-cover"
-                            >
-                        </div>
-                    </div>
-
-                    {{-- Floating Glass Label: Top-Left (non-obscuring) --}}
-                    <div class="glass-green-pill animate-float-slow pointer-events-none absolute -top-2 left-2 z-50 hidden items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold sm:inline-flex">
-                        <span class="h-2 w-2 rounded-full bg-brand-green" aria-hidden="true"></span>
-                        <span>{{ __('Fresh Produce') }}</span>
-                    </div>
-
-                    {{-- Floating Glass Label: Bottom-Center (non-obscuring) --}}
-                    <div class="glass-panel animate-float-alt pointer-events-none absolute -bottom-3 left-1/2 z-50 hidden -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-bold text-brand-dark sm:inline-flex">
-                        <span>{{ __('Pantry & Bakery') }}</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        {{-- 2. Seamless Transition into Database-Driven Category Grid --}}
-        <div id="category-grid" class="mt-12 border-t border-brand-border pt-10 sm:mt-16 sm:pt-12">
+        <div id="category-grid">
             <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                     <p class="text-xs font-bold uppercase tracking-wider text-brand-green">{{ __('Browse Aisles') }}</p>
-                    <h3 class="mt-1 text-xl font-extrabold tracking-tight text-brand-black sm:text-2xl">
+                    <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-brand-black sm:text-3xl">
                         {{ __('Browse by Category') }}
-                    </h3>
+                    </h2>
                 </div>
             </div>
 
@@ -300,7 +137,7 @@
                     <p class="text-sm text-brand-muted">{{ __('No active categories available right now.') }}</p>
                 </div>
             @else
-                <div class="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+                <div class="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-3">
                     @foreach ($categories as $category)
                         <x-category-card :category="$category" :delay="$loop->index * 60" />
                     @endforeach
@@ -371,7 +208,7 @@
                 </h2>
             </div>
 
-            <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            <div class="mt-8 grid gap-4 sm:grid-cols-3">
                 <div class="rounded-2xl border border-brand-border bg-brand-light p-5 transition duration-200 hover:-translate-y-0.5 hover:border-brand-green/50 hover:shadow-card">
                     <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-green text-white">
                         <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
@@ -380,16 +217,6 @@
                     </span>
                     <h3 class="mt-4 text-sm font-bold text-brand-black">{{ __('Quality Products') }}</h3>
                     <p class="mt-1.5 text-xs leading-relaxed text-brand-muted">{{ __('Carefully selected produce, dairy, bakery, and pantry essentials.') }}</p>
-                </div>
-
-                <div class="rounded-2xl border border-brand-border bg-brand-light p-5 transition duration-200 hover:-translate-y-0.5 hover:border-brand-green/50 hover:shadow-card">
-                    <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-green text-white">
-                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
-                        </svg>
-                    </span>
-                    <h3 class="mt-4 text-sm font-bold text-brand-black">{{ __('Convenient Browsing') }}</h3>
-                    <p class="mt-1.5 text-xs leading-relaxed text-brand-muted">{{ __('Organized aisles and fast search to find items in seconds.') }}</p>
                 </div>
 
                 <div class="rounded-2xl border border-brand-border bg-brand-light p-5 transition duration-200 hover:-translate-y-0.5 hover:border-brand-green/50 hover:shadow-card">
@@ -404,16 +231,6 @@
                 </div>
 
                 <div class="rounded-2xl border border-brand-border bg-brand-light p-5 transition duration-200 hover:-translate-y-0.5 hover:border-brand-green/50 hover:shadow-card">
-                    <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-green text-white">
-                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0zM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75zm-.375 0h.008v.015h-.008V9.75zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75zm-.375 0h.008v.015h-.008V9.75z" />
-                        </svg>
-                    </span>
-                    <h3 class="mt-4 text-sm font-bold text-brand-black">{{ __('Customer Satisfaction') }}</h3>
-                    <p class="mt-1.5 text-xs leading-relaxed text-brand-muted">{{ __('Honest stock availability and attentive service on every Telegram or phone order.') }}</p>
-                </div>
-
-                <div class="rounded-2xl border border-brand-border bg-brand-light p-5 transition duration-200 hover:-translate-y-0.5 hover:border-brand-green/50 hover:shadow-card sm:col-span-2 lg:col-span-1">
                     <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-green text-white">
                         <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
@@ -451,27 +268,6 @@
                     {{ __('Hulu Mart is built around a straightforward promise: All You Need in one well-organized supermarket. Browse our catalogue of fresh produce, pantry staples, dairy, bakery, drinks, and household items priced in ETB, then order easily by Telegram or phone.') }}
                 </p>
 
-                <div class="mt-6 grid gap-3 sm:grid-cols-3">
-                    <div class="rounded-2xl bg-brand-light p-4">
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-brand-dark">{{ __('Mission') }}</h3>
-                        <p class="mt-1 text-xs leading-relaxed text-brand-muted">
-                            {{ __('Make daily grocery shopping convenient, transparent, and accessible for households.') }}
-                        </p>
-                    </div>
-                    <div class="rounded-2xl bg-brand-light p-4">
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-brand-dark">{{ __('Vision') }}</h3>
-                        <p class="mt-1 text-xs leading-relaxed text-brand-muted">
-                            {{ __('A trusted Ethiopian supermarket experience combining fresh goods with simple Telegram and phone ordering.') }}
-                        </p>
-                    </div>
-                    <div class="rounded-2xl bg-brand-light p-4">
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-brand-dark">{{ __('Core Values') }}</h3>
-                        <p class="mt-1 text-xs leading-relaxed text-brand-muted">
-                            {{ __('Quality selection, honest ETB pricing, and respectful customer care.') }}
-                        </p>
-                    </div>
-                </div>
-
                 <div class="mt-6">
                     <a href="{{ route('about') }}" class="btn-secondary">
                         {{ __('Learn More About Us') }}
@@ -498,18 +294,22 @@
             </div>
 
             <div class="mt-7 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-                <div class="overflow-hidden rounded-2xl border border-brand-border bg-brand-light">
+                <figure class="overflow-hidden rounded-2xl border border-brand-border bg-brand-light">
                     <img src="{{ asset('images/gallery-store-home.jpg') }}" alt="Hulu Mart pillows, bedding, and home goods display" width="1152" height="864" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-300 hover:scale-105">
-                </div>
-                <div class="overflow-hidden rounded-2xl border border-brand-border bg-brand-light">
+                    <figcaption class="px-3.5 py-2.5 text-xs font-semibold text-brand-black sm:text-sm">{{ __('Home Goods & Bedding') }}</figcaption>
+                </figure>
+                <figure class="overflow-hidden rounded-2xl border border-brand-border bg-brand-light">
                     <img src="{{ asset('images/gallery-store-pantry.jpg') }}" alt="Hulu Mart pantry shelves with dairy powder, oats, sauces, and cooking oils" width="1152" height="864" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-300 hover:scale-105">
-                </div>
-                <div class="overflow-hidden rounded-2xl border border-brand-border bg-brand-light">
+                    <figcaption class="px-3.5 py-2.5 text-xs font-semibold text-brand-black sm:text-sm">{{ __('Pantry & Baby Care') }}</figcaption>
+                </figure>
+                <figure class="overflow-hidden rounded-2xl border border-brand-border bg-brand-light">
                     <img src="{{ asset('images/gallery-store-beverages.jpg') }}" alt="Hulu Mart beverages, wine, and spirits shelf" width="1152" height="864" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-300 hover:scale-105">
-                </div>
-                <div class="overflow-hidden rounded-2xl border border-brand-border bg-brand-light">
+                    <figcaption class="px-3.5 py-2.5 text-xs font-semibold text-brand-black sm:text-sm">{{ __('Beverages & Drinks') }}</figcaption>
+                </figure>
+                <figure class="overflow-hidden rounded-2xl border border-brand-border bg-brand-light">
                     <img src="{{ asset('images/gallery-store-personal-care.jpg') }}" alt="Hulu Mart personal care, lotions, shampoos, and skincare shelves" width="1152" height="864" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-300 hover:scale-105">
-                </div>
+                    <figcaption class="px-3.5 py-2.5 text-xs font-semibold text-brand-black sm:text-sm">{{ __('Personal Care & Skincare') }}</figcaption>
+                </figure>
             </div>
         </div>
     </section>
