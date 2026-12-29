@@ -24,12 +24,7 @@
 
         <div class="relative mx-auto grid max-w-7xl items-center gap-8 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-16">
             <div class="min-w-0 lg:col-span-6">
-                <span class="animate-fade-up glass-green-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold">
-                    <span class="h-2 w-2 shrink-0 animate-pulse rounded-full bg-brand-green" aria-hidden="true"></span>
-                    <span>{{ __('Hulu Mart • Ethiopia') }} &bull; {{ __('Fresh Today') }}</span>
-                </span>
-
-                <h1 class="animate-fade-up animate-delay-100 mt-4 break-words text-3xl font-extrabold leading-tight tracking-tight text-brand-black sm:text-4xl lg:text-5xl">
+                <h1 class="animate-fade-up animate-delay-100 break-words text-3xl font-extrabold leading-tight tracking-tight text-brand-black sm:text-4xl lg:text-5xl">
                     {{ __('Everything You Need,') }}
                     <span class="block text-brand-green">{{ __('All in One Place.') }}</span>
                 </h1>
