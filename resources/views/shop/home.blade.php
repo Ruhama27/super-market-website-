@@ -25,8 +25,8 @@
         <div class="relative mx-auto grid max-w-7xl items-center gap-8 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-16">
             <div class="min-w-0 lg:col-span-6">
                 <h1 class="animate-fade-up animate-delay-100 break-words text-3xl font-extrabold leading-tight tracking-tight text-brand-black sm:text-4xl lg:text-5xl">
-                    {{ __('Everything You Need,') }}
-                    <span class="block text-brand-green">{{ __('All in One Place.') }}</span>
+                    {{ __('The Best and the Only') }}
+                    <span class="block text-brand-green">{{ __('Supermarket in Debre Birhan.') }}</span>
                 </h1>
 
                 <p class="animate-fade-up animate-delay-200 mt-4 max-w-xl text-sm leading-relaxed text-brand-muted sm:text-base lg:text-lg">

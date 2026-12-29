@@ -21,7 +21,8 @@ class HomePageTest extends TestCase
         $response->assertSee('HULU');
         $response->assertSee('MART');
         $response->assertSee('All You Need');
-        $response->assertSee('Everything You Need,');
+        $response->assertSee('The Best and the Only');
+        $response->assertSee('Supermarket in Debre Birhan.');
         $response->assertSee('Browse Products');
         $response->assertSee('About Us');
         $response->assertSee('Ethiopian Birr (ETB)');
