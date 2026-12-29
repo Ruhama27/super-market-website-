@@ -19,7 +19,7 @@ class LocalizationTest extends TestCase
         // Default English
         $this->get(route('home'))
             ->assertStatus(200)
-            ->assertSee('Everything You Need,')
+            ->assertSee('The Best and the Only')
             ->assertSee('Browse Products');
 
         // Switch to Amharic
@@ -28,8 +28,11 @@ class LocalizationTest extends TestCase
 
         $this->get(route('home'))
             ->assertStatus(200)
-            ->assertSee('የሚፈልጉት ሁሉ፣')
-            ->assertSee('ምርቶችን ያስሱ')
+            ->assertSee('ምርጡ እና ብቸኛው')
+            ->assertSee('ምርቶችን ያስሱ');
+
+        $this->get(route('categories.index'))
+            ->assertStatus(200)
             ->assertSee('አትክልት እና ፍራፍሬ');
 
         $this->get(route('about'))
@@ -46,7 +49,7 @@ class LocalizationTest extends TestCase
 
         $this->get(route('home'))
             ->assertStatus(200)
-            ->assertSee('Everything You Need,');
+            ->assertSee('The Best and the Only');
     }
 
     public function test_unsupported_locale_returns_404(): void

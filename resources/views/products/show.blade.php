@@ -19,7 +19,7 @@
                 @if ($product->category)
                     <span aria-hidden="true">/</span>
                     <a
-                        href="{{ route('home', ['category' => $product->category->slug]) }}#featured-products"
+                        href="{{ route('categories.index', ['category' => $product->category->slug]) }}#category-products"
                         class="inline-flex min-h-[32px] cursor-pointer items-center transition hover:text-brand-green"
                     >
                         {{ __($product->category->name) }}
@@ -70,7 +70,7 @@
                 <div>
                     @if ($product->category)
                         <a
-                            href="{{ route('home', ['category' => $product->category->slug]) }}#featured-products"
+                            href="{{ route('categories.index', ['category' => $product->category->slug]) }}#category-products"
                             class="inline-flex cursor-pointer items-center rounded-full bg-brand-soft px-3.5 py-1 text-xs font-semibold text-brand-dark transition hover:bg-brand-green hover:text-white"
                         >
                             {{ __($product->category->name) }}
@@ -141,7 +141,7 @@
 
                     <div class="mt-4">
                         <a
-                            href="{{ route('home') }}#featured-products"
+                            href="{{ route('categories.index') }}"
                             class="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 text-sm font-semibold text-brand-muted transition hover:text-brand-green"
                         >
                             <span aria-hidden="true">&larr;</span>
@@ -164,7 +164,7 @@
                     </div>
                     @if ($product->category)
                         <a
-                            href="{{ route('home', ['category' => $product->category->slug]) }}#featured-products"
+                            href="{{ route('categories.index', ['category' => $product->category->slug]) }}#category-products"
                             class="inline-flex min-h-[36px] cursor-pointer items-center gap-1 text-sm font-semibold text-brand-green transition hover:text-brand-dark"
                         >
                             <span>{{ __('View all') }}</span>

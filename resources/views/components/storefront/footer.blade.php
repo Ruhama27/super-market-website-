@@ -36,7 +36,7 @@
                         </a>
                     </li>
                     <li>
-                        <a href="{{ route('home') }}#categories" class="inline-flex min-h-[36px] cursor-pointer items-center text-gray-300 transition hover:text-white focus-visible:outline-white">
+                        <a href="{{ route('categories.index') }}" class="inline-flex min-h-[36px] cursor-pointer items-center text-gray-300 transition hover:text-white focus-visible:outline-white">
                             {{ __('Categories') }}
                         </a>
                     </li>
@@ -60,7 +60,7 @@
                     @foreach ($footerCategories as $category)
                         <li>
                             <a
-                                href="{{ route('home', ['category' => $category->slug]) }}#featured-products"
+                                href="{{ route('categories.index', ['category' => $category->slug]) }}#category-products"
                                 class="inline-flex min-h-[36px] cursor-pointer items-center text-gray-300 transition hover:text-white focus-visible:outline-white"
                             >
                                 {{ __($category->name) }}

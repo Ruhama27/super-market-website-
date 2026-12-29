@@ -94,7 +94,7 @@ class AdminPanelTest extends TestCase
         Storage::disk('public')->assertExists($product->image_path);
 
         // Product shows on storefront when filtering by its category
-        $this->get(route('home', ['category' => $category->slug]))
+        $this->get(route('categories.index', ['category' => $category->slug]))
             ->assertStatus(200)
             ->assertSee('Ambo Sparkling Water (6 Pack)')
             ->assertSee('ETB 270.00');

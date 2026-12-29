@@ -73,8 +73,8 @@
                     {{ __('Home') }}
                 </a>
                 <a
-                    href="{{ route('home') }}#categories"
-                    class="min-h-tap inline-flex cursor-pointer items-center rounded-full px-3.5 py-2 transition hover:bg-brand-light hover:text-brand-green"
+                    href="{{ route('categories.index') }}"
+                    class="min-h-tap inline-flex cursor-pointer items-center rounded-full px-3.5 py-2 transition {{ request()->routeIs('categories.index') ? 'bg-brand-soft text-brand-dark' : 'hover:bg-brand-light hover:text-brand-green' }}"
                 >
                     {{ __('Categories') }}
                 </a>
@@ -94,7 +94,7 @@
 
             {{-- Desktop Search Bar --}}
             <form
-                action="{{ route('home') }}#featured-products"
+                action="{{ route('categories.index') }}#category-products"
                 method="GET"
                 role="search"
                 class="hidden min-w-0 flex-1 md:block md:max-w-xs lg:max-w-sm"
@@ -176,7 +176,7 @@
 
         {{-- Full-width Mobile Search Bar (375px-friendly) --}}
         <form
-            action="{{ route('home') }}#featured-products"
+            action="{{ route('categories.index') }}#category-products"
             method="GET"
             role="search"
             class="mt-3 md:hidden"
@@ -218,7 +218,7 @@
     >
         <nav aria-label="{{ __('Navigation') }}" class="flex flex-col space-y-1 text-sm font-semibold text-brand-black">
             <a href="{{ route('home') }}" @click="mobileMenuOpen = false" class="flex min-h-tap cursor-pointer items-center rounded-xl px-3.5 transition {{ request()->routeIs('home') ? 'bg-brand-soft text-brand-dark' : 'hover:bg-brand-light' }}">{{ __('Home') }}</a>
-            <a href="{{ route('home') }}#categories" @click="mobileMenuOpen = false" class="flex min-h-tap cursor-pointer items-center rounded-xl px-3.5 transition hover:bg-brand-light">{{ __('Categories') }}</a>
+            <a href="{{ route('categories.index') }}" @click="mobileMenuOpen = false" class="flex min-h-tap cursor-pointer items-center rounded-xl px-3.5 transition {{ request()->routeIs('categories.index') ? 'bg-brand-soft text-brand-dark' : 'hover:bg-brand-light' }}">{{ __('Categories') }}</a>
             <a href="{{ route('about') }}" @click="mobileMenuOpen = false" class="flex min-h-tap cursor-pointer items-center rounded-xl px-3.5 transition {{ request()->routeIs('about') ? 'bg-brand-soft text-brand-dark' : 'hover:bg-brand-light' }}">{{ __('About') }}</a>
             <a href="{{ route('contact') }}" @click="mobileMenuOpen = false" class="flex min-h-tap cursor-pointer items-center rounded-xl px-3.5 transition {{ request()->routeIs('contact') ? 'bg-brand-soft text-brand-dark' : 'hover:bg-brand-light' }}">{{ __('Contact') }}</a>
         </nav>

@@ -88,7 +88,7 @@ class HomePageTest extends TestCase
             'name' => 'Archived Product',
         ]);
 
-        $response = $this->get(route('home'));
+        $response = $this->get(route('categories.index'));
 
         $response->assertStatus(200);
         $response->assertSee($activeCategory->name);
@@ -96,7 +96,7 @@ class HomePageTest extends TestCase
         $response->assertDontSee($activeProduct->name);
         $response->assertDontSee('Archived Product');
 
-        $categoryResponse = $this->get(route('home', ['category' => $activeCategory->slug]));
+        $categoryResponse = $this->get(route('categories.index', ['category' => $activeCategory->slug]));
 
         $categoryResponse->assertStatus(200);
         $categoryResponse->assertSee($activeProduct->name);
@@ -110,7 +110,7 @@ class HomePageTest extends TestCase
         Product::factory()->for($category)->create(['name' => 'Yirgacheffe Coffee']);
         Product::factory()->for($category)->create(['name' => 'Roma Tomatoes']);
 
-        $response = $this->get(route('home', ['q' => 'Coffee']));
+        $response = $this->get(route('categories.index', ['q' => 'Coffee']));
 
         $response->assertStatus(200);
         $response->assertSee('Yirgacheffe Coffee');

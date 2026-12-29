@@ -16,7 +16,7 @@
 @endphp
 
 <a
-    href="{{ route('home', ['category' => $category->slug]) }}#featured-products"
+    href="{{ route('categories.index', ['category' => $category->slug]) }}#category-products"
     style="--card-delay: {{ (int) $delay }}ms;"
     class="cat-card-reveal group relative flex min-h-[190px] cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-brand-border bg-brand-dark p-4 shadow-card transition duration-200 hover:-translate-y-1 hover:border-brand-green hover:shadow-card-hover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2 sm:min-h-[210px] sm:p-5"
 >

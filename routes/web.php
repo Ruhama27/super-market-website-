@@ -11,6 +11,7 @@ use App\Http\Controllers\ShopController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [ShopController::class, 'home'])->name('home');
+Route::get('/categories', [ShopController::class, 'categories'])->name('categories.index');
 Route::get('/locale/{locale}', [LocaleController::class, 'switch'])->name('locale.switch');
 Route::get('/products/{product:slug}', [ShopController::class, 'show'])->name('products.show');
 

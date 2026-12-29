@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Product;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
@@ -20,32 +21,39 @@ class ShopController extends Controller
     /**
      * Display the Hulu Mart customer-facing homepage.
      */
-    public function home(Request $request): View
+    public function home(Request $request): View|RedirectResponse
+    {
+        $search = trim((string) $request->query('q', ''));
+        $categorySlug = trim((string) $request->query('category', ''));
+
+        if ($search !== '' || $categorySlug !== '') {
+            return redirect()->route('categories.index', array_filter([
+                'category' => $categorySlug !== '' ? $categorySlug : null,
+                'q' => $search !== '' ? $search : null,
+            ]));
+        }
+
+        return view('shop.home', [
+            'categories' => $this->getActiveCategories(),
+        ]);
+    }
+
+    /**
+     * Display the dedicated categories page and list products when filtered or searched.
+     */
+    public function categories(Request $request): View
     {
         $search = trim((string) $request->query('q', ''));
         $categorySlug = trim((string) $request->query('category', ''));
         $isUnfiltered = $search === '' && $categorySlug === '';
 
-        // Cache plain arrays so Laravel 13's safe unserialization (allowed_classes=false) works on database cache.
-        $cachedCategories = Cache::remember(
-            self::CACHE_KEY_CATEGORIES,
-            now()->addMinutes(10),
-            fn (): array => Category::query()
-                ->active()
-                ->withCount(['products' => fn ($query) => $query->active()])
-                ->orderBy('id')
-                ->get()
-                ->map(static fn (Category $category): array => $category->toArray())
-                ->all()
-        );
-
-        $categories = Category::hydrate($cachedCategories);
+        $categories = $this->getActiveCategories();
 
         $activeCategory = $categorySlug !== ''
             ? $categories->firstWhere('slug', $categorySlug)
             : null;
 
-        $featuredProducts = $isUnfiltered
+        $products = $isUnfiltered
             ? collect()
             : Product::query()
                 ->with('category')
@@ -59,14 +67,11 @@ class ShopController extends Controller
                 ->orderBy('id')
                 ->get();
 
-        $freshArrivals = collect();
-
-        return view('shop.home', [
+        return view('shop.categories', [
             'search' => $search,
             'activeCategory' => $activeCategory,
             'categories' => $categories,
-            'featuredProducts' => $featuredProducts,
-            'freshArrivals' => $freshArrivals,
+            'products' => $products,
         ]);
     }
 
@@ -109,38 +114,25 @@ class ShopController extends Controller
     }
 
     /**
-     * Convert a product collection into plain scalar arrays for safe caching.
+     * Fetch active categories with active product counts from cache.
      *
-     * @return array<int, array<string, mixed>>
+     * @return Collection<int, Category>
      */
-    private function serializeProducts(Collection $products): array
+    private function getActiveCategories(): Collection
     {
-        return $products->map(static function (Product $product): array {
-            $data = $product->getAttributes();
-            $data['category_data'] = $product->category?->getAttributes();
+        // Cache plain arrays so Laravel 13's safe unserialization (allowed_classes=false) works on database cache.
+        $cachedCategories = Cache::remember(
+            self::CACHE_KEY_CATEGORIES,
+            now()->addMinutes(10),
+            fn (): array => Category::query()
+                ->active()
+                ->withCount(['products' => fn ($query) => $query->active()])
+                ->orderBy('id')
+                ->get()
+                ->map(static fn (Category $category): array => $category->toArray())
+                ->all()
+        );
 
-            return $data;
-        })->all();
-    }
-
-    /**
-     * Hydrate cached product arrays back into Product models with their Category relation.
-     *
-     * @param  array<int, array<string, mixed>>  $rows
-     */
-    private function hydrateProducts(array $rows): Collection
-    {
-        return collect($rows)->map(static function (array $row): Product {
-            $categoryData = $row['category_data'] ?? null;
-            unset($row['category_data']);
-
-            $product = (new Product)->newFromBuilder($row);
-
-            if (is_array($categoryData)) {
-                $product->setRelation('category', (new Category)->newFromBuilder($categoryData));
-            }
-
-            return $product;
-        });
+        return Category::hydrate($cachedCategories);
     }
 }

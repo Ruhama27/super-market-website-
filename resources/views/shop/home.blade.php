@@ -39,7 +39,7 @@
                 <div class="animate-fade-up animate-delay-300 mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
                     <span data-magnetic="7" class="magnetic-wrap w-full sm:w-auto">
                         <a
-                            href="#categories"
+                            href="{{ route('categories.index') }}"
                             class="btn-primary magnetic-btn w-full px-8 py-3.5 text-base sm:w-auto"
                         >
                             <span>{{ __('Browse Products') }}</span>
@@ -120,81 +120,7 @@
         </div>
     </section>
 
-    {{-- Categories Section: Clean Database-Driven Category Cards --}}
-    <section id="categories" class="reveal mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-        <div id="category-grid">
-            <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-                <div>
-                    <p class="text-xs font-bold uppercase tracking-wider text-brand-green">{{ __('Browse Aisles') }}</p>
-                    <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-brand-black sm:text-3xl">
-                        {{ __('Browse by Category') }}
-                    </h2>
-                </div>
-            </div>
-
-            @if ($categories->isEmpty())
-                <div class="mt-6 rounded-2xl border border-dashed border-gray-300 bg-white p-8 text-center">
-                    <p class="text-sm text-brand-muted">{{ __('No active categories available right now.') }}</p>
-                </div>
-            @else
-                <div class="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-3">
-                    @foreach ($categories as $category)
-                        <x-category-card :category="$category" :delay="$loop->index * 60" />
-                    @endforeach
-                </div>
-            @endif
-        </div>
-    </section>
-
-    {{-- Featured Products / Search Results --}}
-    @if ($featuredProducts->isNotEmpty() || $search !== '' || $activeCategory)
-        <section id="featured-products" class="reveal border-y border-brand-border bg-white py-12 sm:py-16">
-            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-                    <div class="min-w-0">
-                        <p class="text-xs font-bold uppercase tracking-wider text-brand-green">
-                            {{ $search !== '' ? __('Search Results') : ($activeCategory ? __($activeCategory->name) : __('Handpicked Essentials')) }}
-                        </p>
-                        <h2 class="mt-1 break-words text-2xl font-extrabold tracking-tight text-brand-black sm:text-3xl">
-                            {{ $search !== '' ? __('Search Results') . ': "' . $search . '"' : ($activeCategory ? __($activeCategory->name) : __('Featured Products')) }}
-                        </h2>
-                    </div>
-
-                    @if ($search !== '' || $activeCategory)
-                        <a
-                            href="{{ route('home') }}#featured-products"
-                            class="btn-secondary shrink-0 px-5 py-2 text-xs"
-                        >
-                            {{ __('Clear Search') }}
-                        </a>
-                    @endif
-                </div>
-
-                @if ($featuredProducts->isEmpty())
-                    <div class="mt-8 flex flex-col items-center justify-center rounded-2xl border border-dashed border-gray-300 bg-brand-light px-6 py-12 text-center">
-                        <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-brand-green shadow-card">
-                            <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
-                            </svg>
-                        </span>
-                        <p class="mt-4 text-base font-bold text-brand-black">{{ __('No matching products found') }}</p>
-                        <p class="mt-1 max-w-md text-sm text-brand-muted">{{ __('Try a different keyword or browse our categories above.') }}</p>
-                        @if ($search !== '' || $activeCategory)
-                            <a href="{{ route('home') }}#featured-products" class="btn-primary mt-5">
-                                {{ __('Clear Search') }}
-                            </a>
-                        @endif
-                    </div>
-                @else
-                    <div class="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                        @foreach ($featuredProducts as $product)
-                            <x-product-card :product="$product" />
-                        @endforeach
-                    </div>
-                @endif
-            </div>
-        </section>
-    @endif
+    {{-- Categories and product listings live on the dedicated /categories page --}}
 
     {{-- Fresh Arrivals removed: products are displayed only when a category or search is selected --}}
 
@@ -287,7 +213,7 @@
                         {{ __('Freshness Across Every Shelf') }}
                     </h2>
                 </div>
-                <a href="#featured-products" class="inline-flex min-h-[36px] cursor-pointer items-center gap-1 text-sm font-semibold text-brand-green transition hover:text-brand-dark">
+                <a href="{{ route('categories.index') }}" class="inline-flex min-h-[36px] cursor-pointer items-center gap-1 text-sm font-semibold text-brand-green transition hover:text-brand-dark">
                     <span>{{ __('Browse Products') }}</span>
                     <span aria-hidden="true">&rarr;</span>
                 </a>

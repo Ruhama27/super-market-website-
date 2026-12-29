@@ -47,7 +47,7 @@
                 </p>
 
                 <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                    <a href="{{ route('home') }}#featured-products" class="btn-primary w-full sm:w-auto">
+                    <a href="{{ route('categories.index') }}" class="btn-primary w-full sm:w-auto">
                         {{ __('Browse Products') }}
                     </a>
                     <a href="{{ route('contact') }}" class="btn-secondary w-full sm:w-auto">
