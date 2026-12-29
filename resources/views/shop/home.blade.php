@@ -59,23 +59,6 @@
                         </a>
                     </span>
                 </div>
-
-                <dl class="mt-9 grid grid-cols-3 gap-4 border-t border-brand-border pt-6">
-                    <div class="min-w-0">
-                        <dt class="text-xs font-medium text-brand-muted">{{ __('Categories') }}</dt>
-                        <dd class="mt-1 text-base font-extrabold tabular-nums text-brand-black sm:text-lg">
-                            {{ $categories->count() }} {{ __('Aisles') }}
-                        </dd>
-                    </div>
-                    <div class="min-w-0">
-                        <dt class="text-xs font-medium text-brand-muted">{{ __('Currency') }}</dt>
-                        <dd class="mt-1 text-base font-extrabold text-brand-black sm:text-lg">ETB</dd>
-                    </div>
-                    <div class="min-w-0">
-                        <dt class="text-xs font-medium text-brand-muted">{{ __('Quality Products') }}</dt>
-                        <dd class="mt-1 text-base font-extrabold text-brand-black sm:text-lg">{{ __('All You Need') }}</dd>
-                    </div>
-                </dl>
             </div>
 
             {{-- Interactive 3D Hero Stage (degrades gracefully to static image on touch/mobile) --}}
@@ -100,39 +83,12 @@
                         >
                     </div>
 
-                    {{-- Floating 3D Depth Badge: Top-Left (Desktop/Tablet) --}}
-                    <div class="layer-z-md animate-float-slow glass-panel absolute -left-4 -top-4 hidden items-center gap-2.5 rounded-2xl px-3.5 py-2.5 sm:flex">
-                        <span class="icon-tile-3d flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-brand-green">
-                            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.5c2.5-3 6-2.5 7 1-3 1.5-5.5 1-7-1zm0 0C9.5 3.5 6 4 5 7.5c3 1.5 5.5 1 7-1zm0 0V21" />
-                            </svg>
-                        </span>
-                        <div class="leading-tight">
-                            <p class="text-xs font-extrabold text-brand-black">{{ __('Fresh Today') }}</p>
-                            <p class="text-xs font-medium text-brand-muted">{{ __('Quality Products') }}</p>
-                        </div>
-                    </div>
-
                     {{-- Floating 3D Grocery Basket Badge: Top-Right (Desktop) --}}
                     <div class="layer-z-lg animate-float-alt glass-green-pill absolute -right-3 top-6 hidden items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-bold lg:flex">
                         <svg class="h-4 w-4 shrink-0 text-brand-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
                         </svg>
                         <span>{{ __('All You Need') }}</span>
-                    </div>
-
-                    {{-- Floating 3D Depth Badge: Bottom-Right (Desktop/Tablet) --}}
-                    <div class="layer-z-lg animate-float-alt glass-panel absolute -bottom-4 -right-4 hidden items-center gap-2.5 rounded-2xl px-3.5 py-2.5 sm:flex">
-                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-green text-white shadow-sm">
-                            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 009.568 3z" />
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6z" />
-                            </svg>
-                        </span>
-                        <div class="leading-tight">
-                            <p class="text-xs font-extrabold tabular-nums text-brand-black">{{ $categories->count() }} {{ __('Aisles') }} &bull; ETB</p>
-                            <p class="text-xs font-medium text-brand-muted">{{ __('Debre Birhan Branch') }}</p>
-                        </div>
                     </div>
                 </div>
             </div>
