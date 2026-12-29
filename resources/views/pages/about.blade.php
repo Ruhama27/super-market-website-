@@ -25,8 +25,8 @@
             <div class="lg:col-span-6">
                 <div class="overflow-hidden rounded-2xl bg-brand-light">
                     <img
-                        src="{{ asset('images/about-story-shelves.jpg') }}"
-                        alt="Hulu Mart shelves with pantry essentials, baby care, dairy powder, and cleaning supplies"
+                        src="{{ \App\Models\SiteImage::urlFor('about_story', 'images/about-story-shelves.jpg') }}"
+                        alt="{{ \App\Models\SiteImage::altFor('about_story', 'Hulu Mart shelves with pantry essentials, baby care, dairy powder, and cleaning supplies') }}"
                         width="1152"
                         height="864"
                         class="aspect-[4/3] w-full object-cover"

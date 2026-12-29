@@ -42,7 +42,10 @@ class CategoryController extends Controller
      */
     public function store(StoreCategoryRequest $request): RedirectResponse
     {
-        $category = $this->categoryService->create($request->validated());
+        $category = $this->categoryService->create(
+            $request->validated(),
+            $request->file('image')
+        );
 
         return redirect()
             ->route('admin.categories.index')
@@ -64,7 +67,12 @@ class CategoryController extends Controller
      */
     public function update(UpdateCategoryRequest $request, Category $category): RedirectResponse
     {
-        $this->categoryService->update($category, $request->validated());
+        $this->categoryService->update(
+            $category,
+            $request->validated(),
+            $request->file('image'),
+            $request->boolean('remove_image')
+        );
 
         return redirect()
             ->route('admin.categories.index')

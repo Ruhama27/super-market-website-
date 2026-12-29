@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Category;
 use App\Models\ContactMessage;
 use App\Models\Product;
+use App\Models\SiteImage;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -189,5 +190,64 @@ class AdminPanelTest extends TestCase
             ->assertRedirect(route('admin.messages.index'));
 
         $this->assertDatabaseMissing('contact_messages', ['id' => $message->id]);
+    }
+
+    public function test_admin_can_update_and_reset_site_images_and_category_image(): void
+    {
+        Storage::fake('public');
+        config(['filesystems.default' => 'public']);
+
+        $admin = $this->createAdmin();
+
+        // Site Images page initializes default slots
+        $this->actingAs($admin)
+            ->get(route('admin.images.index'))
+            ->assertStatus(200)
+            ->assertSee('Homepage Hero Image');
+
+        $hero = SiteImage::query()->where('key', 'hero_storefront')->firstOrFail();
+
+        $this->actingAs($admin)
+            ->put(route('admin.images.update', $hero), [
+                'image' => UploadedFile::fake()->image('new-hero.jpg', 1200, 900),
+                'alt_text' => 'Updated Hulu Mart Hero',
+            ])
+            ->assertRedirect();
+
+        $hero->refresh();
+        $this->assertNotNull($hero->image_path);
+        Storage::disk('public')->assertExists($hero->image_path);
+
+        $this->get(route('home'))
+            ->assertStatus(200)
+            ->assertSee('Updated Hulu Mart Hero');
+
+        $oldPath = $hero->image_path;
+
+        $this->actingAs($admin)
+            ->put(route('admin.images.update', $hero), [
+                'reset_to_default' => 1,
+                'alt_text' => 'Default Hero',
+            ])
+            ->assertRedirect();
+
+        $this->assertNull($hero->fresh()->image_path);
+        Storage::disk('public')->assertMissing($oldPath);
+
+        // Category background image upload
+        $category = Category::factory()->create(['name' => 'Dairy', 'slug' => 'dairy']);
+
+        $this->actingAs($admin)
+            ->put(route('admin.categories.update', $category), [
+                'name' => 'Dairy',
+                'description' => 'Fresh milk and eggs.',
+                'is_active' => 1,
+                'image' => UploadedFile::fake()->image('dairy-bg.jpg', 800, 600),
+            ])
+            ->assertRedirect(route('admin.categories.index'));
+
+        $category->refresh();
+        $this->assertNotNull($category->image);
+        Storage::disk('public')->assertExists($category->image);
     }
 }

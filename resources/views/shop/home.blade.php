@@ -99,8 +99,8 @@
                     {{-- Main 3D Showcase Image --}}
                     <div class="relative overflow-hidden rounded-3xl border border-white bg-brand-light shadow-card-hover ring-1 ring-brand-border">
                         <img
-                            src="{{ asset('images/hero-storefront.jpg') }}"
-                            alt="Hulu Mart storefront — All You Need, Debre Birhan"
+                            src="{{ \App\Models\SiteImage::urlFor('hero_storefront', 'images/hero-storefront.jpg') }}"
+                            alt="{{ \App\Models\SiteImage::altFor('hero_storefront', 'Hulu Mart storefront — All You Need, Debre Birhan') }}"
                             width="1280"
                             height="960"
                             fetchpriority="high"
@@ -175,8 +175,8 @@
             <div class="lg:col-span-5">
                 <div class="overflow-hidden rounded-2xl bg-brand-light">
                     <img
-                        src="{{ asset('images/about-shelves.jpg') }}"
-                        alt="Well-stocked Hulu Mart shelves with pantry staples, grains, pasta, and baby care"
+                        src="{{ \App\Models\SiteImage::urlFor('about_home', 'images/about-shelves.jpg') }}"
+                        alt="{{ \App\Models\SiteImage::altFor('about_home', 'Well-stocked Hulu Mart shelves with pantry staples, grains, pasta, and baby care') }}"
                         width="1152"
                         height="864"
                         loading="lazy"
@@ -221,19 +221,19 @@
 
             <div class="mt-7 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
                 <figure class="overflow-hidden rounded-2xl border border-brand-border bg-brand-light">
-                    <img src="{{ asset('images/gallery-store-home.jpg') }}" alt="Hulu Mart pillows, bedding, and home goods display" width="1152" height="864" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-300 hover:scale-105">
+                    <img src="{{ \App\Models\SiteImage::urlFor('gallery_home', 'images/gallery-store-home.jpg') }}" alt="{{ \App\Models\SiteImage::altFor('gallery_home', 'Hulu Mart pillows, bedding, and home goods display') }}" width="1152" height="864" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-300 hover:scale-105">
                     <figcaption class="px-3.5 py-2.5 text-xs font-semibold text-brand-black sm:text-sm">{{ __('Home Goods & Bedding') }}</figcaption>
                 </figure>
                 <figure class="overflow-hidden rounded-2xl border border-brand-border bg-brand-light">
-                    <img src="{{ asset('images/gallery-store-pantry.jpg') }}" alt="Hulu Mart pantry shelves with dairy powder, oats, sauces, and cooking oils" width="1152" height="864" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-300 hover:scale-105">
+                    <img src="{{ \App\Models\SiteImage::urlFor('gallery_pantry', 'images/gallery-store-pantry.jpg') }}" alt="{{ \App\Models\SiteImage::altFor('gallery_pantry', 'Hulu Mart pantry shelves with dairy powder, oats, sauces, and cooking oils') }}" width="1152" height="864" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-300 hover:scale-105">
                     <figcaption class="px-3.5 py-2.5 text-xs font-semibold text-brand-black sm:text-sm">{{ __('Pantry & Baby Care') }}</figcaption>
                 </figure>
                 <figure class="overflow-hidden rounded-2xl border border-brand-border bg-brand-light">
-                    <img src="{{ asset('images/gallery-store-beverages.jpg') }}" alt="Hulu Mart beverages, wine, and spirits shelf" width="1152" height="864" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-300 hover:scale-105">
+                    <img src="{{ \App\Models\SiteImage::urlFor('gallery_beverages', 'images/gallery-store-beverages.jpg') }}" alt="{{ \App\Models\SiteImage::altFor('gallery_beverages', 'Hulu Mart beverages, wine, and spirits shelf') }}" width="1152" height="864" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-300 hover:scale-105">
                     <figcaption class="px-3.5 py-2.5 text-xs font-semibold text-brand-black sm:text-sm">{{ __('Beverages & Drinks') }}</figcaption>
                 </figure>
                 <figure class="overflow-hidden rounded-2xl border border-brand-border bg-brand-light">
-                    <img src="{{ asset('images/gallery-store-personal-care.jpg') }}" alt="Hulu Mart personal care, lotions, shampoos, and skincare shelves" width="1152" height="864" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-300 hover:scale-105">
+                    <img src="{{ \App\Models\SiteImage::urlFor('gallery_personal_care', 'images/gallery-store-personal-care.jpg') }}" alt="{{ \App\Models\SiteImage::altFor('gallery_personal_care', 'Hulu Mart personal care, lotions, shampoos, and skincare shelves') }}" width="1152" height="864" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-300 hover:scale-105">
                     <figcaption class="px-3.5 py-2.5 text-xs font-semibold text-brand-black sm:text-sm">{{ __('Personal Care & Skincare') }}</figcaption>
                 </figure>
             </div>

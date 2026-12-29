@@ -38,6 +38,9 @@
         <a href="{{ route('admin.categories.index') }}" class="btn-secondary">
             Manage Categories
         </a>
+        <a href="{{ route('admin.images.index') }}" class="btn-secondary">
+            Manage Site Images
+        </a>
         <a href="{{ route('admin.messages.index') }}" class="btn-secondary">
             View Messages
         </a>

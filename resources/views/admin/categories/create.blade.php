@@ -4,7 +4,7 @@
             &larr; Back to Categories
         </a>
 
-        <form method="POST" action="{{ route('admin.categories.store') }}" class="mt-4 space-y-5 rounded-3xl border border-brand-border bg-white p-6 shadow-card sm:p-8">
+        <form method="POST" action="{{ route('admin.categories.store') }}" enctype="multipart/form-data" class="mt-4 space-y-5 rounded-3xl border border-brand-border bg-white p-6 shadow-card sm:p-8">
             @csrf
 
             <div>
@@ -32,6 +32,21 @@
                     class="mt-1.5 block w-full rounded-xl border-gray-300 text-sm focus:border-brand-green focus:ring-brand-green"
                 >{{ old('description') }}</textarea>
                 @error('description')
+                    <p class="mt-1 text-xs font-semibold text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div>
+                <label for="image" class="block text-sm font-semibold text-brand-black">Card Background Image</label>
+                <input
+                    id="image"
+                    name="image"
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    class="mt-1.5 block w-full rounded-xl border border-gray-300 bg-white p-2 text-sm text-brand-muted file:mr-4 file:rounded-lg file:border-0 file:bg-brand-soft file:px-4 file:py-2 file:text-xs file:font-bold file:text-brand-dark hover:file:bg-brand-green hover:file:text-white"
+                >
+                <p class="mt-1 text-xs text-brand-muted">Optional. JPG, PNG, or WebP up to 4 MB.</p>
+                @error('image')
                     <p class="mt-1 text-xs font-semibold text-red-600">{{ $message }}</p>
                 @enderror
             </div>
