@@ -21,6 +21,11 @@ Route::get('/contact', [PageController::class, 'contact'])->name('contact');
 Route::post('/contact', [PageController::class, 'submitContact'])
     ->middleware('throttle:5,1')
     ->name('contact.submit');
+Route::get('/contact/thread/{token}', [PageController::class, 'showThread'])
+    ->name('contact.thread');
+Route::post('/contact/thread/{token}', [PageController::class, 'replyThread'])
+    ->middleware('throttle:10,1')
+    ->name('contact.thread.reply');
 
 /*
 |--------------------------------------------------------------------------
@@ -48,6 +53,7 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
 
         Route::get('messages', [ContactMessageController::class, 'index'])->name('messages.index');
         Route::get('messages/{message}', [ContactMessageController::class, 'show'])->name('messages.show');
+        Route::post('messages/{message}/reply', [ContactMessageController::class, 'reply'])->name('messages.reply');
         Route::patch('messages/{message}/toggle-read', [ContactMessageController::class, 'toggleRead'])->name('messages.toggle-read');
         Route::delete('messages/{message}', [ContactMessageController::class, 'destroy'])->name('messages.destroy');
     });

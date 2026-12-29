@@ -7,8 +7,10 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Str;
 
-#[Fillable(['name', 'email', 'subject', 'message', 'ip_address', 'read_at'])]
+#[Fillable(['name', 'email', 'subject', 'message', 'ip_address', 'access_token', 'read_at'])]
 class ContactMessage extends Model
 {
     /** @use HasFactory<ContactMessageFactory> */
@@ -24,6 +26,27 @@ class ContactMessage extends Model
         return [
             'read_at' => 'datetime',
         ];
+    }
+
+    /**
+     * Replies belonging to this conversation thread.
+     */
+    public function replies(): HasMany
+    {
+        return $this->hasMany(MessageReply::class)->orderBy('created_at')->orderBy('id');
+    }
+
+    /**
+     * Ensure this message has a private unguessable conversation token.
+     */
+    public function ensureAccessToken(): string
+    {
+        if (blank($this->access_token)) {
+            $this->access_token = Str::random(40);
+            $this->save();
+        }
+
+        return $this->access_token;
     }
 
     /**

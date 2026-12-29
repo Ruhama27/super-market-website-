@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Mail\AdminMessageReplied;
 use App\Models\Category;
 use App\Models\ContactMessage;
 use App\Models\Product;
@@ -9,6 +10,7 @@ use App\Models\SiteImage;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -249,5 +251,61 @@ class AdminPanelTest extends TestCase
         $category->refresh();
         $this->assertNotNull($category->image);
         Storage::disk('public')->assertExists($category->image);
+    }
+
+    public function test_customer_and_admin_can_exchange_replies_in_private_thread(): void
+    {
+        Mail::fake();
+
+        $admin = $this->createAdmin();
+
+        // Customer submits contact form and receives a private thread link
+        $submit = $this->post(route('contact.submit'), [
+            'name' => 'Abebe Kebede',
+            'email' => 'abebe@example.com',
+            'subject' => 'Pasta price question',
+            'message' => 'Do you have Barilla pasta in stock?',
+            'website' => '',
+        ]);
+
+        $submit->assertRedirect(route('contact'))
+            ->assertSessionHas('contact_success')
+            ->assertSessionHas('contact_thread_url');
+
+        $message = ContactMessage::query()->where('email', 'abebe@example.com')->firstOrFail();
+        $this->assertNotNull($message->access_token);
+
+        // Invalid token returns 404
+        $this->get('/contact/thread/invalid-token-123')->assertNotFound();
+
+        // Admin replies to the message
+        $this->actingAs($admin)
+            ->post(route('admin.messages.reply', $message), [
+                'body' => 'Yes! It is in stock for ETB 350.',
+            ])
+            ->assertRedirect(route('admin.messages.show', $message));
+
+        Mail::assertQueued(AdminMessageReplied::class, function (AdminMessageReplied $mail) use ($message): bool {
+            return $mail->hasTo($message->email) && str_contains($mail->reply->body, 'ETB 350');
+        });
+
+        // Customer views admin reply on their private thread link
+        $this->get(route('contact.thread', $message->access_token))
+            ->assertStatus(200)
+            ->assertSee('Do you have Barilla pasta in stock?')
+            ->assertSee('Yes! It is in stock for ETB 350.');
+
+        // Customer sends a follow-up reply, marking thread unread for admin
+        $this->post(route('contact.thread.reply', $message->access_token), [
+            'body' => 'Great, I will stop by today!',
+        ])->assertRedirect(route('contact.thread', $message->access_token));
+
+        $this->assertNull($message->fresh()->read_at);
+
+        // Admin sees the follow-up in the thread
+        $this->actingAs($admin)
+            ->get(route('admin.messages.show', $message))
+            ->assertStatus(200)
+            ->assertSee('Great, I will stop by today!');
     }
 }

@@ -19,6 +19,11 @@
                                 <p class="truncate text-sm {{ $message->read_at === null ? 'font-extrabold text-brand-black' : 'font-semibold text-brand-muted' }}">
                                     {{ $message->subject }}
                                 </p>
+                                @if ($message->replies_count > 0)
+                                    <span class="shrink-0 rounded-full bg-brand-soft px-2 py-0.5 text-[11px] font-bold text-brand-dark">
+                                        {{ $message->replies_count }} {{ \Illuminate\Support\Str::plural('reply', $message->replies_count) }}
+                                    </span>
+                                @endif
                             </div>
                             <p class="mt-0.5 text-xs text-brand-muted">
                                 {{ $message->name }} ({{ $message->email }}) &bull; {{ $message->created_at?->diffForHumans() }}

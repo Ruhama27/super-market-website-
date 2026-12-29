@@ -22,11 +22,23 @@
     <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         {{-- Success Message --}}
         @if (session('contact_success'))
-            <div role="status" class="mb-6 flex items-start gap-3 rounded-2xl border border-brand-green/30 bg-brand-soft px-5 py-4 text-sm font-medium text-brand-dark shadow-card">
-                <svg class="mt-0.5 h-5 w-5 shrink-0 text-brand-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                <span>{{ session('contact_success') }}</span>
+            <div role="status" class="mb-6 flex flex-col gap-3 rounded-2xl border border-brand-green/30 bg-brand-soft px-5 py-4 text-sm font-medium text-brand-dark shadow-card sm:flex-row sm:items-center sm:justify-between">
+                <div class="flex items-start gap-3">
+                    <svg class="mt-0.5 h-5 w-5 shrink-0 text-brand-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <div>
+                        <p>{{ session('contact_success') }}</p>
+                        @if (session('contact_thread_url'))
+                            <p class="mt-1 text-xs text-brand-muted">{{ __('Save your private conversation link to read replies from Hulu Mart and send follow-up messages.') }}</p>
+                        @endif
+                    </div>
+                </div>
+                @if (session('contact_thread_url'))
+                    <a href="{{ session('contact_thread_url') }}" class="btn-primary shrink-0 self-start px-5 py-2 text-xs sm:self-auto">
+                        {{ __('Open Conversation') }} &rarr;
+                    </a>
+                @endif
             </div>
         @endif
 

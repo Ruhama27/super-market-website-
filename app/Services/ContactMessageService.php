@@ -2,10 +2,13 @@
 
 namespace App\Services;
 
+use App\Mail\AdminMessageReplied;
 use App\Mail\ContactMessageReceived;
 use App\Models\ContactMessage;
+use App\Models\MessageReply;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
 use Throwable;
 
 class ContactMessageService
@@ -23,21 +26,81 @@ class ContactMessageService
             'subject' => $data['subject'],
             'message' => $data['message'],
             'ip_address' => $ipAddress,
+            'access_token' => Str::random(40),
         ]);
 
-        $recipient = trim((string) config('hulumart.contact.email'));
+        $this->notifyStoreEmail($contactMessage);
 
-        if ($recipient !== '') {
+        return $contactMessage;
+    }
+
+    /**
+     * Save an administrator reply and email the customer (queue-safe, non-blocking).
+     */
+    public function replyAsAdmin(ContactMessage $contactMessage, string $senderName, string $body): MessageReply
+    {
+        $token = $contactMessage->ensureAccessToken();
+
+        $reply = $contactMessage->replies()->create([
+            'sender_type' => MessageReply::SENDER_ADMIN,
+            'sender_name' => $senderName !== '' ? $senderName : 'Hulu Mart Team',
+            'body' => trim($body),
+        ]);
+
+        if ($contactMessage->read_at === null) {
+            $contactMessage->update(['read_at' => now()]);
+        }
+
+        if (filled($contactMessage->email)) {
             try {
-                Mail::to($recipient)->queue(new ContactMessageReceived($contactMessage));
+                Mail::to($contactMessage->email)->queue(
+                    new AdminMessageReplied($contactMessage, $reply, route('contact.thread', $token))
+                );
             } catch (Throwable $exception) {
-                Log::warning('Failed to queue contact notification email.', [
+                Log::warning('Failed to queue admin reply notification email.', [
                     'contact_message_id' => $contactMessage->id,
+                    'reply_id' => $reply->id,
                     'error' => $exception->getMessage(),
                 ]);
             }
         }
 
-        return $contactMessage;
+        return $reply;
+    }
+
+    /**
+     * Save a customer follow-up reply, mark thread unread for admin, and notify store email if configured.
+     */
+    public function replyAsCustomer(ContactMessage $contactMessage, string $body): MessageReply
+    {
+        $reply = $contactMessage->replies()->create([
+            'sender_type' => MessageReply::SENDER_CUSTOMER,
+            'sender_name' => $contactMessage->name,
+            'body' => trim($body),
+        ]);
+
+        $contactMessage->update(['read_at' => null]);
+
+        $this->notifyStoreEmail($contactMessage);
+
+        return $reply;
+    }
+
+    private function notifyStoreEmail(ContactMessage $contactMessage): void
+    {
+        $recipient = trim((string) config('hulumart.contact.email'));
+
+        if ($recipient === '') {
+            return;
+        }
+
+        try {
+            Mail::to($recipient)->queue(new ContactMessageReceived($contactMessage));
+        } catch (Throwable $exception) {
+            Log::warning('Failed to queue contact notification email.', [
+                'contact_message_id' => $contactMessage->id,
+                'error' => $exception->getMessage(),
+            ]);
+        }
     }
 }
