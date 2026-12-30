@@ -36,8 +36,10 @@ class ContactMessageService
 
     /**
      * Save an administrator reply and email the customer immediately (non-blocking on failure).
+     *
+     * @return array{reply: MessageReply, email_sent: bool, email_error: string|null}
      */
-    public function replyAsAdmin(ContactMessage $contactMessage, string $senderName, string $body): MessageReply
+    public function replyAsAdmin(ContactMessage $contactMessage, string $senderName, string $body): array
     {
         $token = $contactMessage->ensureAccessToken();
 
@@ -51,21 +53,31 @@ class ContactMessageService
             $contactMessage->update(['read_at' => now()]);
         }
 
+        $emailSent = false;
+        $emailError = null;
+
         if (filled($contactMessage->email)) {
             try {
                 Mail::to($contactMessage->email)->send(
                     new AdminMessageReplied($contactMessage, $reply, route('contact.thread', $token))
                 );
+                $emailSent = true;
             } catch (Throwable $exception) {
+                $emailError = $exception->getMessage();
+
                 Log::warning('Failed to send admin reply notification email.', [
                     'contact_message_id' => $contactMessage->id,
                     'reply_id' => $reply->id,
-                    'error' => $exception->getMessage(),
+                    'error' => $emailError,
                 ]);
             }
         }
 
-        return $reply;
+        return [
+            'reply' => $reply,
+            'email_sent' => $emailSent,
+            'email_error' => $emailError,
+        ];
     }
 
     /**

@@ -49,15 +49,25 @@ class ContactMessageController extends Controller
      */
     public function reply(ContactMessage $message, MessageReplyRequest $request, ContactMessageService $contactMessages): RedirectResponse
     {
-        $contactMessages->replyAsAdmin(
+        $result = $contactMessages->replyAsAdmin(
             $message,
             (string) ($request->user()?->name ?? 'Hulu Mart Team'),
             $request->validated('body')
         );
 
-        return redirect()
-            ->route('admin.messages.show', $message)
-            ->with('status', 'Reply sent to customer.');
+        $redirect = redirect()->route('admin.messages.show', $message);
+
+        if ($result['email_error'] !== null) {
+            return $redirect
+                ->with('status', 'Reply saved on the live conversation page.')
+                ->with('error', 'Email notification failed: '.$result['email_error']);
+        }
+
+        if (! $result['email_sent']) {
+            return $redirect->with('status', 'Reply saved on the live conversation page.');
+        }
+
+        return $redirect->with('status', 'Reply sent to customer and emailed successfully.');
     }
 
     /**
