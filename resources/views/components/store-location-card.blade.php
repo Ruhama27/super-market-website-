@@ -52,7 +52,7 @@
 
             <li class="flex items-center gap-2.5">
                 <span class="h-2 w-2 shrink-0 rounded-full bg-brand-green" aria-hidden="true"></span>
-                <span>{{ __('Fresh produce, pantry, dairy & everyday essentials') }}</span>
+                <span>{{ __('Beverages, cleaning, dairy, general, PASTINA & pantry staples') }}</span>
             </li>
         </ul>
 

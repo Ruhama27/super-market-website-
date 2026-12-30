@@ -142,7 +142,7 @@
                         </svg>
                     </span>
                     <h3 class="mt-4 text-sm font-bold text-brand-black">{{ __('Quality Products') }}</h3>
-                    <p class="mt-1.5 text-xs leading-relaxed text-brand-muted">{{ __('Carefully selected produce, dairy, bakery, and pantry essentials.') }}</p>
+                    <p class="mt-1.5 text-xs leading-relaxed text-brand-muted">{{ __('Carefully selected beverages, cleaning supplies, dairy, PASTINA, pantry & grains, and everyday essentials.') }}</p>
                 </div>
 
                 <div class="rounded-2xl border border-brand-border bg-brand-light p-5 transition duration-200 hover:-translate-y-0.5 hover:border-brand-green/50 hover:shadow-card">
@@ -191,7 +191,7 @@
                     {{ __('Everyday Ethiopian Grocery Shopping, Made Simple') }}
                 </h2>
                 <p class="mt-3 text-sm leading-relaxed text-brand-muted sm:text-base">
-                    {{ __('Hulu Mart is built around a straightforward promise: All You Need in one well-organized supermarket. Browse our catalogue of fresh produce, pantry staples, dairy, bakery, drinks, and household items priced in ETB, then order easily by Telegram or phone.') }}
+                    {{ __('Hulu Mart is built around a straightforward promise: All You Need in one well-organized supermarket. Browse our catalogue of beverages, cleaning supplies, dairy, general essentials, PASTINA, and pantry & grains priced in ETB, then order easily by Telegram or phone.') }}
                 </p>
 
                 <div class="mt-6">

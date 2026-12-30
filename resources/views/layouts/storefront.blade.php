@@ -1,6 +1,6 @@
 @php
     $pageTitle = $title ?? 'Hulu Mart — ' . __('All You Need');
-    $pageDescription = $description ?? __('Hulu Mart — All You Need. Browse fresh Ethiopian groceries, dairy, bakery, pantry staples, drinks, and household products in ETB and order by Telegram or phone.');
+    $pageDescription = $description ?? __('Hulu Mart — All You Need. Browse beverages, cleaning supplies, dairy, general essentials, PASTINA, and pantry & grains in ETB and order by Telegram or phone.');
 @endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">

@@ -40,7 +40,7 @@
                     {{ __('Designed Around Everyday Households') }}
                 </h2>
                 <p class="mt-4 max-w-prose text-sm leading-relaxed text-brand-muted sm:text-base">
-                    {{ __('Hulu Mart brings together essential grocery categories — from fresh fruits and vegetables, dairy, and daily bakery to Ethiopian pantry staples, drinks, and household products — in one clean, easy-to-browse online catalogue.') }}
+                    {{ __('Hulu Mart brings together essential supermarket categories — beverages, cleaning supplies, dairy, general essentials, PASTINA, and pantry & grains — in one clean, easy-to-browse online catalogue.') }}
                 </p>
                 <p class="mt-3 max-w-prose text-sm leading-relaxed text-brand-muted sm:text-base">
                     {{ __('Every item is priced transparently in Ethiopian Birr (ETB) with clear stock availability, and you can order directly by Telegram or phone without creating an account.') }}
@@ -100,7 +100,7 @@
                 <ol class="mt-6 space-y-4 text-sm text-brand-black">
                     <li class="flex items-start gap-3">
                         <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-green text-xs font-bold text-white">1</span>
-                        <span>{{ __('Explore our seven organized supermarket categories or search by product name.') }}</span>
+                        <span>{{ __('Explore our six organized supermarket categories or search by product name.') }}</span>
                     </li>
                     <li class="flex items-start gap-3">
                         <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-green text-xs font-bold text-white">2</span>

@@ -106,7 +106,7 @@
                         type="search"
                         name="q"
                         value="{{ request('q') }}"
-                        placeholder="{{ __('Search fresh produce, pantry, drinks...') }}"
+                        placeholder="{{ __('Search beverages, dairy, pastina, pantry...') }}"
                         class="min-h-tap w-full rounded-full border border-gray-300 bg-brand-light py-2 pl-4 pr-12 text-sm text-brand-black placeholder-brand-muted transition focus:border-brand-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-green/20"
                     >
                     <button
@@ -188,7 +188,7 @@
                     type="search"
                     name="q"
                     value="{{ request('q') }}"
-                    placeholder="{{ __('Search fresh produce, pantry, drinks...') }}"
+                    placeholder="{{ __('Search beverages, dairy, pastina, pantry...') }}"
                     class="min-h-tap w-full rounded-full border border-gray-300 bg-brand-light py-2.5 pl-4 pr-14 text-sm text-brand-black placeholder-brand-muted transition focus:border-brand-green focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-green/20"
                 >
                 <button

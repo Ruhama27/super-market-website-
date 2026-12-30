@@ -22,7 +22,7 @@
                     </span>
                 </a>
                 <p class="mt-4 max-w-xs text-sm leading-relaxed text-gray-300">
-                    {{ __('All You Need') }} &mdash; {{ __('Browse our catalogue of fresh produce, pantry staples, dairy, bakery, drinks, and household items priced in ETB.') }}
+                    {{ __('All You Need') }} &mdash; {{ __('Browse our catalogue of beverages, cleaning supplies, dairy, general essentials, PASTINA, and pantry & grains priced in ETB.') }}
                 </p>
             </div>
 
