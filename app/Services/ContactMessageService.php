@@ -91,7 +91,10 @@ class ContactMessageService
             'body' => trim($body),
         ]);
 
-        $contactMessage->update(['read_at' => null]);
+        $contactMessage->forceFill([
+            'read_at' => null,
+            'updated_at' => now(),
+        ])->save();
 
         $this->notifyStoreEmail($contactMessage);
 

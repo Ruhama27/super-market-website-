@@ -19,7 +19,7 @@ class ContactMessageController extends Controller
     {
         $messages = ContactMessage::query()
             ->withCount('replies')
-            ->latest()
+            ->latest('updated_at')
             ->paginate(20);
 
         return view('admin.messages.index', [
