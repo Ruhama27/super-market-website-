@@ -23,6 +23,8 @@ Route::post('/contact', [PageController::class, 'submitContact'])
     ->name('contact.submit');
 Route::get('/contact/thread/{token}', [PageController::class, 'showThread'])
     ->name('contact.thread');
+Route::get('/contact/thread/{token}/messages', [PageController::class, 'threadMessages'])
+    ->name('contact.thread.messages');
 Route::post('/contact/thread/{token}', [PageController::class, 'replyThread'])
     ->middleware('throttle:10,1')
     ->name('contact.thread.reply');
@@ -53,6 +55,7 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
 
         Route::get('messages', [ContactMessageController::class, 'index'])->name('messages.index');
         Route::get('messages/{message}', [ContactMessageController::class, 'show'])->name('messages.show');
+        Route::get('messages/{message}/replies', [ContactMessageController::class, 'repliesJson'])->name('messages.replies');
         Route::post('messages/{message}/reply', [ContactMessageController::class, 'reply'])->name('messages.reply');
         Route::patch('messages/{message}/toggle-read', [ContactMessageController::class, 'toggleRead'])->name('messages.toggle-read');
         Route::delete('messages/{message}', [ContactMessageController::class, 'destroy'])->name('messages.destroy');

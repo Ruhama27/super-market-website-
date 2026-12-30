@@ -285,9 +285,14 @@ class AdminPanelTest extends TestCase
             ])
             ->assertRedirect(route('admin.messages.show', $message));
 
-        Mail::assertQueued(AdminMessageReplied::class, function (AdminMessageReplied $mail) use ($message): bool {
+        Mail::assertSent(AdminMessageReplied::class, function (AdminMessageReplied $mail) use ($message): bool {
             return $mail->hasTo($message->email) && str_contains($mail->reply->body, 'ETB 350');
         });
+
+        // Customer live polling endpoint returns the reply
+        $this->getJson(route('contact.thread.messages', $message->access_token))
+            ->assertOk()
+            ->assertJsonFragment(['body' => 'Yes! It is in stock for ETB 350.']);
 
         // Customer views admin reply on their private thread link
         $this->get(route('contact.thread', $message->access_token))
@@ -301,6 +306,12 @@ class AdminPanelTest extends TestCase
         ])->assertRedirect(route('contact.thread', $message->access_token));
 
         $this->assertNull($message->fresh()->read_at);
+
+        // Admin live polling endpoint returns the follow-up reply
+        $this->actingAs($admin)
+            ->getJson(route('admin.messages.replies', $message))
+            ->assertOk()
+            ->assertJsonFragment(['body' => 'Great, I will stop by today!']);
 
         // Admin sees the follow-up in the thread
         $this->actingAs($admin)

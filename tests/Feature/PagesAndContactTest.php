@@ -118,7 +118,7 @@ class PagesAndContactTest extends TestCase
             'subject' => 'Delivery Inquiry',
         ]);
 
-        Mail::assertQueued(ContactMessageReceived::class, function (ContactMessageReceived $mail): bool {
+        Mail::assertSent(ContactMessageReceived::class, function (ContactMessageReceived $mail): bool {
             return $mail->hasTo('store@hulumart.et')
                 && $mail->contactMessage->email === 'hanna@example.com';
         });
@@ -143,7 +143,7 @@ class PagesAndContactTest extends TestCase
             'email' => 'abebe@example.com',
         ]);
 
-        Mail::assertNothingQueued();
+        Mail::assertNothingSent();
     }
 
     public function test_contact_form_still_succeeds_if_mail_sending_fails(): void
@@ -179,7 +179,7 @@ class PagesAndContactTest extends TestCase
         ])->assertSessionHasErrors('website');
 
         $this->assertSame(0, ContactMessage::query()->count());
-        Mail::assertNothingQueued();
+        Mail::assertNothingSent();
     }
 
     public function test_contact_form_is_rate_limited(): void

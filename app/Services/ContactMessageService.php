@@ -35,7 +35,7 @@ class ContactMessageService
     }
 
     /**
-     * Save an administrator reply and email the customer (queue-safe, non-blocking).
+     * Save an administrator reply and email the customer immediately (non-blocking on failure).
      */
     public function replyAsAdmin(ContactMessage $contactMessage, string $senderName, string $body): MessageReply
     {
@@ -53,11 +53,11 @@ class ContactMessageService
 
         if (filled($contactMessage->email)) {
             try {
-                Mail::to($contactMessage->email)->queue(
+                Mail::to($contactMessage->email)->send(
                     new AdminMessageReplied($contactMessage, $reply, route('contact.thread', $token))
                 );
             } catch (Throwable $exception) {
-                Log::warning('Failed to queue admin reply notification email.', [
+                Log::warning('Failed to send admin reply notification email.', [
                     'contact_message_id' => $contactMessage->id,
                     'reply_id' => $reply->id,
                     'error' => $exception->getMessage(),
@@ -95,9 +95,9 @@ class ContactMessageService
         }
 
         try {
-            Mail::to($recipient)->queue(new ContactMessageReceived($contactMessage));
+            Mail::to($recipient)->send(new ContactMessageReceived($contactMessage));
         } catch (Throwable $exception) {
-            Log::warning('Failed to queue contact notification email.', [
+            Log::warning('Failed to send contact notification email.', [
                 'contact_message_id' => $contactMessage->id,
                 'error' => $exception->getMessage(),
             ]);

@@ -6,6 +6,7 @@ use App\Http\Requests\ContactMessageRequest;
 use App\Http\Requests\MessageReplyRequest;
 use App\Models\ContactMessage;
 use App\Services\ContactMessageService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -71,5 +72,26 @@ class PageController extends Controller
         return redirect()
             ->route('contact.thread', $token)
             ->with('reply_success', 'Your reply has been sent to Hulu Mart.');
+    }
+
+    /**
+     * Return replies as JSON for lightweight live polling on the customer conversation page.
+     */
+    public function threadMessages(string $token): JsonResponse
+    {
+        $contactMessage = ContactMessage::query()
+            ->with('replies')
+            ->where('access_token', $token)
+            ->firstOrFail();
+
+        return response()->json([
+            'replies' => $contactMessage->replies->map(static fn ($reply): array => [
+                'id' => $reply->id,
+                'sender_type' => $reply->sender_type,
+                'sender_name' => $reply->isFromAdmin() ? __('Hulu Mart Team') : $reply->sender_name,
+                'body' => $reply->body,
+                'created_at' => $reply->created_at?->format('M j, Y g:i A'),
+            ])->values()->all(),
+        ]);
     }
 }

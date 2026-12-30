@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\MessageReplyRequest;
 use App\Models\ContactMessage;
 use App\Services\ContactMessageService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -57,6 +58,24 @@ class ContactMessageController extends Controller
         return redirect()
             ->route('admin.messages.show', $message)
             ->with('status', 'Reply sent to customer.');
+    }
+
+    /**
+     * Return replies as JSON for lightweight live polling in the admin thread view.
+     */
+    public function repliesJson(ContactMessage $message): JsonResponse
+    {
+        $message->load('replies');
+
+        return response()->json([
+            'replies' => $message->replies->map(static fn ($reply): array => [
+                'id' => $reply->id,
+                'sender_type' => $reply->sender_type,
+                'sender_name' => $reply->sender_name,
+                'body' => $reply->body,
+                'created_at' => $reply->created_at?->format('M j, Y g:i A'),
+            ])->values()->all(),
+        ]);
     }
 
     /**
