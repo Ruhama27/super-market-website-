@@ -31,4 +31,11 @@ return [
         'email' => env('HULU_ADMIN_EMAIL'),
         'password' => env('HULU_ADMIN_PASSWORD'),
     ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | HTTPS Email API (works on Render Free where SMTP port 587 is blocked)
+    |--------------------------------------------------------------------------
+    */
+    'brevo_api_key' => env('BREVO_API_KEY'),
 ];

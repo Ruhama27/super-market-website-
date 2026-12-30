@@ -6,9 +6,11 @@ use App\Mail\AdminMessageReplied;
 use App\Mail\ContactMessageReceived;
 use App\Models\ContactMessage;
 use App\Models\MessageReply;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
+use RuntimeException;
 use Throwable;
 
 class ContactMessageService
@@ -55,12 +57,32 @@ class ContactMessageService
 
         $emailSent = false;
         $emailError = null;
+        $threadUrl = route('contact.thread', $token);
 
         if (filled($contactMessage->email)) {
             try {
-                Mail::to($contactMessage->email)->send(
-                    new AdminMessageReplied($contactMessage, $reply, route('contact.thread', $token))
-                );
+                $brevoKey = trim((string) config('hulumart.brevo_api_key'));
+
+                if ($brevoKey !== '') {
+                    $html = view('emails.admin-message-replied', [
+                        'contactMessage' => $contactMessage,
+                        'reply' => $reply,
+                        'threadUrl' => $threadUrl,
+                    ])->render();
+
+                    $this->sendViaBrevo(
+                        apiKey: $brevoKey,
+                        toEmail: $contactMessage->email,
+                        toName: $contactMessage->name,
+                        subject: 'Re: '.$contactMessage->subject.' — Hulu Mart',
+                        htmlContent: $html,
+                    );
+                } else {
+                    Mail::to($contactMessage->email)->send(
+                        new AdminMessageReplied($contactMessage, $reply, $threadUrl)
+                    );
+                }
+
                 $emailSent = true;
             } catch (Throwable $exception) {
                 $emailError = $exception->getMessage();
@@ -110,12 +132,84 @@ class ContactMessageService
         }
 
         try {
-            Mail::to($recipient)->send(new ContactMessageReceived($contactMessage));
+            $brevoKey = trim((string) config('hulumart.brevo_api_key'));
+
+            if ($brevoKey !== '') {
+                $html = view('emails.contact-message', [
+                    'contactMessage' => $contactMessage,
+                ])->render();
+
+                $this->sendViaBrevo(
+                    apiKey: $brevoKey,
+                    toEmail: $recipient,
+                    toName: 'Hulu Mart',
+                    subject: '[Hulu Mart] '.$contactMessage->subject,
+                    htmlContent: $html,
+                    replyToEmail: $contactMessage->email,
+                    replyToName: $contactMessage->name,
+                );
+            } else {
+                Mail::to($recipient)->send(new ContactMessageReceived($contactMessage));
+            }
         } catch (Throwable $exception) {
             Log::warning('Failed to send contact notification email.', [
                 'contact_message_id' => $contactMessage->id,
                 'error' => $exception->getMessage(),
             ]);
+        }
+    }
+
+    /**
+     * Send an email over HTTPS (port 443) via Brevo Transactional Email API.
+     */
+    private function sendViaBrevo(
+        string $apiKey,
+        string $toEmail,
+        string $toName,
+        string $subject,
+        string $htmlContent,
+        ?string $replyToEmail = null,
+        ?string $replyToName = null,
+    ): void {
+        $fromEmail = trim((string) (config('mail.from.address') ?: config('hulumart.contact.email')));
+        $fromName = trim((string) (config('mail.from.name') ?: 'Hulu Mart'));
+
+        if ($fromEmail === '') {
+            throw new RuntimeException('MAIL_FROM_ADDRESS or HULU_CONTACT_EMAIL must be configured.');
+        }
+
+        $payload = [
+            'sender' => [
+                'name' => $fromName,
+                'email' => $fromEmail,
+            ],
+            'to' => [
+                [
+                    'email' => $toEmail,
+                    'name' => $toName,
+                ],
+            ],
+            'subject' => $subject,
+            'htmlContent' => $htmlContent,
+        ];
+
+        if (filled($replyToEmail)) {
+            $payload['replyTo'] = [
+                'email' => $replyToEmail,
+                'name' => $replyToName ?: $replyToEmail,
+            ];
+        }
+
+        $response = Http::timeout(8)
+            ->withHeaders([
+                'api-key' => $apiKey,
+                'accept' => 'application/json',
+                'content-type' => 'application/json',
+            ])
+            ->post('https://api.brevo.com/v3/smtp/email', $payload);
+
+        if ($response->failed()) {
+            throw new RuntimeException('Brevo API error ('.$response->status().'): '.$response->body());
         }
     }
 }

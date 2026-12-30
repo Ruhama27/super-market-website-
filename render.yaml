@@ -59,3 +59,5 @@ services:
         sync: false
       - key: HULU_ADMIN_PASSWORD
         sync: false
+      - key: BREVO_API_KEY
+        sync: false

@@ -10,6 +10,7 @@ use App\Models\SiteImage;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
@@ -318,5 +319,41 @@ class AdminPanelTest extends TestCase
             ->get(route('admin.messages.show', $message))
             ->assertStatus(200)
             ->assertSee('Great, I will stop by today!');
+    }
+
+    public function test_brevo_https_api_sends_contact_and_admin_reply_emails(): void
+    {
+        Http::fake([
+            'https://api.brevo.com/v3/smtp/email' => Http::response(['messageId' => '<abc@brevo>'], 201),
+        ]);
+
+        config([
+            'hulumart.brevo_api_key' => 'xkeysib-test-key',
+            'hulumart.contact.email' => 'hulumartdb@gmail.com',
+            'mail.from.address' => 'hulumartdb@gmail.com',
+            'mail.from.name' => 'Hulu Mart',
+        ]);
+
+        $admin = $this->createAdmin();
+
+        $this->post(route('contact.submit'), [
+            'name' => 'Sara Tesfaye',
+            'email' => 'sara@example.com',
+            'subject' => 'Store hours question',
+            'message' => 'What time do you open on Sunday?',
+            'website' => '',
+        ])->assertRedirect(route('contact'));
+
+        $message = ContactMessage::query()->where('email', 'sara@example.com')->firstOrFail();
+
+        $this->actingAs($admin)
+            ->post(route('admin.messages.reply', $message), [
+                'body' => 'We open at 8:00 AM every day!',
+            ])
+            ->assertRedirect(route('admin.messages.show', $message))
+            ->assertSessionHas('status', 'Reply sent to customer and emailed successfully.')
+            ->assertSessionMissing('error');
+
+        Http::assertSentCount(2);
     }
 }
